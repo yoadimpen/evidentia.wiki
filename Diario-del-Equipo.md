@@ -32,7 +32,7 @@
   * AC-003: La aplicación WhatsApp será el lugar designado de comunicación del equipo.
   * AC-004: Las reuniones se realizaran en la plataforma digital Discord, donde se creará un servidor específico para el proyecto.
 
-## Acta Reunión 20-10-2020 10:20h -
+## Acta Reunión 20-10-2020 10:20h - 11:30h
 
 * Asistentes:
   * David Benavides, Coordinador del proyecto
@@ -50,7 +50,7 @@
 * Acuerdos:
   * No se realizan acuerdos
 
-## Acta Reunión 31-10-2020 16:30h -
+## Acta Reunión 31-10-2020 16:30h - 16:40h
 
 * Asistentes:
   * [Dimitrova Penkova, Yoana](https://github.com/yoadimpen)
