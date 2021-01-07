@@ -1,10 +1,10 @@
 # Resumen de total de reuniones empleadas en el equipo
 
-* Total de reuniones: TODO
-* Total de reuniones presenciales: TODO
-* Total de reuniones vituales: TODO
-* Total de tiempo empleado en reuniones presenciales: TODO
-* Total de tiempo empleado en reuniones virtuales: TODO
+* Total de reuniones: 7
+* Total de reuniones presenciales: 0
+* Total de reuniones vituales: 7
+* Total de tiempo empleado en reuniones presenciales: 0 horas
+* Total de tiempo empleado en reuniones virtuales: 7.5 horas
 
 # Actas de reuniones
 
