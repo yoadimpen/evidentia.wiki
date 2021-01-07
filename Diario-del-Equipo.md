@@ -10,12 +10,6 @@
 
 ## Acta Reunión 17-20-2020 16:00h - 17:13h
 
-  + David Romero abre la sesión con una presentación sobre el proyecto que desarrolló con la intención de presentarnoslo como alternativa al proyecto sugerido por el Docente.
-  + Tras adoptar el acuerdo AC-001, se decide solicitar una tutoría al tutor del proyecto, David Benavides.
-  + Se personifica la figura de secretario en Adrián Fernández Fernández.
-  + Tras un leve debate, el cargo de coordinador del proyecto se deja abierto hasta nueva adjudicación.
-
-
 * Asistentes:
   * David Romero, desarrollador de Evidentia
   * [Dimitrova Penkova, Yoana](https://github.com/yoadimpen)
@@ -24,6 +18,13 @@
   * [Jiménez Ponce, Tomás Alberto](https://github.com/TomasJP95)
   * [Rodríguez Osorio, Marcos](https://github.com/marrodoso)
   * [Sanabria Alonso de Caso, Ignacio](https://github.com/ignsanalo)
+
+
+* Desarrollo:
+  * David Romero abre la sesión con una presentación sobre el proyecto que desarrolló con la intención de presentarnoslo como alternativa al proyecto sugerido por el Docente.
+  * Tras adoptar el acuerdo AC-001, se decide solicitar una tutoría al tutor del proyecto, David Benavides.
+  * Se personifica la figura de secretario en Adrián Fernández Fernández.
+  * Tras un leve debate, el cargo de coordinador del proyecto se deja abierto hasta nueva adjudicación.
 
 * Acuerdos:
   * AC-001: El proyecto a realizar se basará en modificaciones al producto Evidentia.
