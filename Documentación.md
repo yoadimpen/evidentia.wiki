@@ -13,22 +13,22 @@ TODO
 |[Sanabria Alonso de Caso, Ignacio](https://github.com/ignsanalo)   |X|X|X|X|X|Descripción breve|
 |**TOTAL**|   |   |   |   |   |
 
-## Descripción del Sistema
+## Descripción del Sistema (Marcos)
 
 TODO
-## Visión Global del Proceso de Desarrollo
+## Visión Global del Proceso de Desarrollo (Tomás)
 
 TODO
-## Entorno de Desarrollo
+## Entorno de Desarrollo (José Carlos)
 
 TODO
-## Gestión de Incidencias
+## Gestión de Incidencias (Ignacio)
 
 TODO
-## Gestión del Código Fuente
+## Gestión del Código Fuente (Yoana)
 
 TODO
-## Gestión de la Construcción e Integración Continua
+## Gestión de la Construcción e Integración Continua (Adrián)
 
 TODO
 ## Gestión de Liberaciones, Despliegue y Entregas
