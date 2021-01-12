@@ -33,9 +33,11 @@ Esta sección tratará de detallar de qué forma se gestiona el código fuente d
 
 Se utilizará el presente repositorio como copia general, la cuál estará disponible tanto para el equipo de desarrollo como para toda persona ajena (solo modo consulta en este caso). Dicho repositorio surgió a partir de un fork del siguiente: [https://github.com/EGCETSII/evidentia](https://github.com/EGCETSII/evidentia)
 
-A partir de esta copia general, cada miembro del equipo se creará una copia local en la que implementar los incrementos funcionales que le corresponden y siempre siguiendo las pautas que se indican en las próximas subsecciones.
+A partir de esta copia general, cada miembro del equipo se creará una copia local, la llamada rama, en la que deberá implementar los incrementos funcionales que le corresponden siguiendo siempre las pautas que se indican en las próximas subsecciones. Una vez implementado dicho incremento, unirá los cambios a la copia general de forma que estén disponibles para todos los demás integrantes del equipo. De esta manera se tendrán que realizar todos y cada uno de los incrementos funcionales planificados para el proyecto, así como aquellas ocasiones en los que se deberá arreglar cierta parte del proyecto en caso de haber conflictos internos.
 
 ### Estrategia de gestión de ramas
+
+La estrategia de gestión de ramas es una decisión muy importante al abordar un proyecto de software.
 
 ### Código de la aplicación
 
