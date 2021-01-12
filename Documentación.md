@@ -27,6 +27,18 @@ TODO
 TODO
 ## Gestión del Código Fuente (Yoana)
 
+Esta sección tratará de detallar de qué forma se gestiona el código fuente de esta extensión a Evidentia. Es necesario destacar la importancia que tiene la gestión de código fuente dentro de un proyecto (de cualquier índole) ya que el cambio es algo inevitable. Más difícil es la situación en la que además de cambios, el equipo encargado de realizarlos tiene un tamaño considerable. Con algunas complicaciones más, se convierte en una tarea tediosa. Por ello, se deben enunciar una serie de prácticas que deben ser respetadas para llevar adelante el proyecto de forma adecuada. 
+
+### Origen
+
+Se utilizará el presente repositorio como copia general, la cuál estará disponible tanto para el equipo de desarrollo como para toda persona ajena (solo modo consulta en este caso). Dicho repositorio surgió a partir de un fork del siguiente: [https://github.com/EGCETSII/evidentia](https://github.com/EGCETSII/evidentia)
+
+A partir de esta copia general, cada miembro del equipo se creará una copia local en la que implementar los incrementos funcionales que le corresponden y siempre siguiendo las pautas que se indican en las próximas subsecciones.
+
+### Estrategia de gestión de ramas
+
+### Código de la aplicación
+
 TODO
 ## Gestión de la Construcción e Integración Continua (Adrián)
 
