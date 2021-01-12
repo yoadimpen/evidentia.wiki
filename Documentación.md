@@ -39,6 +39,8 @@ A partir de esta copia general, cada miembro del equipo se creará una copia loc
 
 ### Código de la aplicación
 
+### Ejemplo práctico
+
 TODO
 ## Gestión de la Construcción e Integración Continua (Adrián)
 
