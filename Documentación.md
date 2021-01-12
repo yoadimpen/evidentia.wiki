@@ -66,9 +66,13 @@ Por otro lado, el propio commit tiene que constar de un cambio sustancial del in
 Por último, como parte de la gestión de código queremos incluir un ejemplo de qué pasos tendría que seguir un miembro del equipo al tener asignado una nueva tarea de incremento funcional. Por ejemplo, un CRUD de una entidad nueva. Los pasos que deberá seguir el miembro en cuestión son los siguientes:
 
 Paso 1: Suponiendo que nos encontramos en el entorno de GitHub (ya sea en la página web o una aplicación de escritorio), lo primero que debe hacer el desarrollador es crear una rama dedicada a implementar la nueva funcionalidad.
+
 Paso 2: Deberá tener disponible esa rama en local para poder hacer todos los cambios necesarios.
+
 Paso 3: Una vez tenga la rama local disponible, procederá a implementar los cambios necesarios para el correcto funcionamiento del CRUD antes indicado. Durante este paso es recomendable hacer un commit por cada cambio sustancial. Por ejemplo, si el CRUD consiste de creación, lectura, actualización y eliminación de un objeto, un cambio sustancial sería la posibilidad de lectura de dicho objeto.
+
 Paso 4: Al tener la funcionalidad implementada al 100%, el desarrollador deberá hacer un último commit indicando que el incremento ha sido realizado y está listo para juntar de nuevo con la rama develop mediante un merge. Antes de ello deberá trasladar los cambios locales al repositorio general bajo la misma rama.
+
 Paso 5: Si todo ha ido bien hasta ahora lo único que falta sería hacer el propio merge a develop para que la funcionalidad esté disponible para todo aquel que cree una rama de desarrollo de funcionalidad nueva.
 
 Como última observación, el desarrollador deberá haber incluido las pruebas nuevas hechas a partir del incremento funcional.
