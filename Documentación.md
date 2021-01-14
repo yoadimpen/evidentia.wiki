@@ -78,7 +78,7 @@ TODO
 
 ### Introducción
 
-En nuestro proyecto de Innosoft, hemos seguido un proceso de gestión de incidencias que está recogido en el apartado de ‘**issues**’ de nuestro repositorio de Evidentia. Ahí, se puede observar un conjunto de incidencias. Éstas pueden estar **abiertas** o **cerradas**. Si una incidencia está abierta significa que la incidencia está pendiente de resolver y si, por el contrario, está cerrada, significa que ya está resuelta. A una incidencia resuelta se le añade un comentario de solución que, en el siguiente apartado, explicaremos con más detalle. 
+En nuestro proyecto de Innosoft, hemos seguido un proceso de gestión de incidencias que está recogido en el apartado de ‘**issues**’ de nuestro repositorio de Evidentia. Ahí, se puede observar un conjunto de incidencias. Éstas pueden estar abiertas o cerradas. Si una incidencia está **abierta** significa que la incidencia está pendiente de resolver y si, por el contrario, está **cerrada**, significa que ya está resuelta. A una incidencia resuelta se le añade un comentario de solución que, en el siguiente apartado, explicaremos con más detalle. 
 
 ### Plantilla
 
@@ -106,7 +106,6 @@ Las etiquetas también son importantes porque nos sirven para detectar el tipo d
 3. **Bug**: La etiqueta bug indica que algo no está funcionando bien. El nivel de prioridad es alta.
 4. **Ui**: La etiqueta ui está relacionada con la interfaz de usuario. El nivel de prioridad puede ser cualquiera de los tres.
 
-TODO
 ## Gestión del Código Fuente (Yoana)
 
 Esta sección tratará de detallar de qué forma se gestiona el código fuente de esta extensión a Evidentia. Es necesario destacar la importancia que tiene la gestión de código fuente dentro de un proyecto (de cualquier índole) ya que el cambio es algo inevitable. Más difícil es la situación en la que además de cambios, el equipo encargado de realizarlos tiene un tamaño considerable. Con algunas complicaciones más, se convierte en una tarea tediosa. Por ello, se deben enunciar una serie de prácticas que deben ser respetadas para llevar adelante el proyecto de forma adecuada. 
