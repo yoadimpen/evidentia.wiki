@@ -78,11 +78,11 @@ TODO
 
 ### Introducción
 
-En nuestro proyecto de Innosoft, hemos seguido un proceso de gestión de incidencias que está recogido en el apartado de ‘**issues**’ de nuestro repositorio de Evidentia. Ahí, se puede observar un conjunto de incidencias. Éstas pueden estar abiertas o cerradas. Si una incidencia está **abierta** significa que la incidencia está pendiente de resolver y si, por el contrario, está **cerrada**, significa que ya está resuelta. A una incidencia resuelta se le añade un comentario de solución que, en el siguiente apartado, explicaremos con más detalle. 
+Para nuestro proyecto de Innosoft hemos seguido un proceso de gestión de incidencias que está recogido en el apartado de ‘**issues**’ de nuestro repositorio de Evidentia. Ahí, se puede observar un conjunto de incidencias que pueden estar abiertas o cerradas. Si una incidencia está **abierta** significa que la incidencia está pendiente de resolver y si, por el contrario, está **cerrada**, significa que ya está resuelta. A una incidencia resuelta se le añade un comentario de solución que, en el siguiente apartado, explicaremos con más detalle. 
 
 ### Plantilla
 
-Con el objetivo de seguir un mismo patrón, para la creación de las incidencias hemos realizado una plantilla genérica. Esto nos ayudará a tener una mayor limpieza en cada una de ellas. La plantilla que hemos utilizado se compone de un/a:
+Con el objetivo de seguir un mismo patrón, para la creación de las incidencias hemos realizado una plantilla **genérica**. Esto nos ayudará a tener una mayor limpieza en cada una de ellas. La plantilla que hemos utilizado se compone de un/a:
 * **Título**: El título contiene el siguiente formato ‘IDXXX:’ y seguido del nombre de la incidencia, donde ‘XXX’ es el número de la incidencia. Por ejemplo, ‘ID016: Las notas no tienen fecha’.
 * **Resumen**: El resumen indica la descripción de la incidencia. Si seguimos con el ejemplo anterior, sería: ‘Es importante que las notas tengan una fecha. Al usuario, en un futuro, puede que le haga falta saber cuándo las anotó’.
 * **Prioridad**: La prioridad se identifica con el nivel de gravedad de la incidencia. Existen tres tipos de prioridad: baja, media y alta. Para este ejemplo, como es una mejora, el nivel de prioridad es medio. El por qué, lo explicaremos en el apartado de _prioridades_.
