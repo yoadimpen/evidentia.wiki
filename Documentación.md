@@ -78,31 +78,31 @@ TODO
 
 ### Introducción
 
-En nuestro proyecto de Innosoft, hemos seguido un proceso de gestión de incidencias que está recogido en el apartado de ‘**issues**’ de nuestro repositorio de Evidentia. Ahí, se puede observar un conjunto de incidencias. Éstas pueden estar **abiertas **o **cerradas**. Si una incidencia está abierta significa que la incidencia está pendiente de resolver y si, por el contrario, está cerrada, significa que ya está resuelta. A una incidencia resuelta se le añade un comentario de solución, que posteriormente explicaremos con más detalle. 
+En nuestro proyecto de Innosoft, hemos seguido un proceso de gestión de incidencias que está recogido en el apartado de ‘**issues**’ de nuestro repositorio de Evidentia. Ahí, se puede observar un conjunto de incidencias. Éstas pueden estar **abiertas** o **cerradas**. Si una incidencia está abierta significa que la incidencia está pendiente de resolver y si, por el contrario, está cerrada, significa que ya está resuelta. A una incidencia resuelta se le añade un comentario de solución que, en el siguiente apartado, explicaremos con más detalle. 
 
 ### Plantilla
 
 Con el objetivo de seguir un mismo patrón, para la creación de las incidencias hemos realizado una plantilla genérica. Esto nos ayudará a tener una mayor limpieza en cada una de ellas. La plantilla que hemos utilizado se compone de un/a:
-* **Título**: El título tiene el siguiente formato ‘IDXXX:’ y seguido del nombre de la incidencia, donde ‘XXX’ es el número de la incidencia. Por ejemplo, ‘ID016: Las notas no tienen fecha’.
+* **Título**: El título contiene el siguiente formato ‘IDXXX:’ y seguido del nombre de la incidencia, donde ‘XXX’ es el número de la incidencia. Por ejemplo, ‘ID016: Las notas no tienen fecha’.
 * **Resumen**: El resumen indica la descripción de la incidencia. Si seguimos con el ejemplo anterior, sería: ‘Es importante que las notas tengan una fecha. Al usuario, en un futuro, puede que le haga falta saber cuándo las anotó’.
-* **Prioridad**: La prioridad se identifica con el nivel de gravedad de la incidencia. Existen tres tipos de prioridad: baja, media y alta. Para este ejemplo, como es una mejora, el nivel de prioridad es medio. El por qué, lo explicaremos más adelante.
+* **Prioridad**: La prioridad se identifica con el nivel de gravedad de la incidencia. Existen tres tipos de prioridad: baja, media y alta. Para este ejemplo, como es una mejora, el nivel de prioridad es medio. El por qué, lo explicaremos en el apartado de _prioridades_.
 * **Fecha**: La fecha indica la fecha en la que se ha identificado la incidencia.
 * **Asignación**: La asignación indica qué miembro/s han realizado la incidencia.
-* **Etiqueta**: La etiqueta se corresponde con el tipo de incidencia. Éstas pueden ser: enhancement, invalid, bug y ui. Para una mejora, utilizaremos enhancement. Como comentamos anteriormente en prioridad, más adelante explicaremos para qué sirve cada una.
+* **Etiqueta**: La etiqueta se corresponde con el tipo de incidencia. Éstas pueden ser: enhancement, invalid, bug y ui. Siguiendo el ejemplo anterior, para una mejora, utilizaremos enhancement. En el apartado de _etiquetas_ lo veremos con detalle.
 * **Solución**: La solución indica el cómo hemos afrontado esa incidencia, qué hemos cambiado…
 
-### Prioridad
+### Prioridades
 
-El nivel de prioridad es importante a la hora de conocer el nivel de gravedad una incidencia. Pueden ser de tres tipos: 
+Establecer un nivel de prioridad es esencial a la hora de conocer la gravedad de una incidencia. Pueden ser de tres tipos: 
 1. **Baja**: La prioridad baja se corresponde con pequeños detalles por pulir en la interfaz de usuario. En su mayoría subjetivos.
 2. **Media**: La prioridad media se identifican con mejoras, aspectos que impiden una buena navegación y/o no informan de forma correcta al usuario, pero no afectan a la funcionalidad del sistema.
 3. **Alta**: La prioridad alta indica un mal funcionamiento del sistema.
 
 ### Etiquetas
 
-Las etiquetas también son importantes porque detectan el tipo de incidencia. Están clasificadas en cuatro tipos:
+Las etiquetas también son importantes porque nos sirven para detectar el tipo de incidencia. Están clasificadas en cuatro tipos:
 1. **Invalid**: La etiqueta invalid se corresponde con aspectos que no parecen correctos. El nivel de prioridad suele ser baja o media.
-2. **Enhancement**: La etiqueta enhancement se identifica con mejoras, ya sea de nuevas entidades o solicitudes. El nivel prioridad es media.
+2. **Enhancement**: La etiqueta enhancement se identifica con mejoras, ya sea de nuevas entidades o solicitudes. El nivel de prioridad es media.
 3. **Bug**: La etiqueta bug indica que algo no está funcionando bien. El nivel de prioridad es alta.
 4. **Ui**: La etiqueta ui está relacionada con la interfaz de usuario. El nivel de prioridad puede ser cualquiera de los tres.
 
