@@ -88,7 +88,7 @@ Con el objetivo de seguir un mismo patrón, para la creación de las incidencias
 * **Prioridad**: La prioridad se identifica con el nivel de gravedad de la incidencia. Existen tres tipos de prioridad: baja, media y alta. Para este ejemplo, como es una mejora, el nivel de prioridad es medio. El por qué, lo explicaremos en el apartado de _prioridades_.
 * **Fecha**: La fecha indica la fecha en la que se ha identificado la incidencia.
 * **Asignación**: La asignación indica qué miembro/s han realizado la incidencia.
-* **Etiqueta**: La etiqueta se corresponde con el tipo de incidencia. Éstas pueden ser: enhancement, invalid, bug y ui. Siguiendo el ejemplo anterior, para una mejora, utilizaremos enhancement. En el apartado de _etiquetas_ lo veremos con detalle.
+* **Etiqueta**: La etiqueta se corresponde con el tipo de incidencia. Éstas pueden ser: enhancement, invalid, documentation, bug y ui. Siguiendo el ejemplo anterior, para una mejora, utilizaremos enhancement. En el apartado de _etiquetas_ lo veremos con detalle.
 * **Solución**: La solución indica el cómo hemos afrontado esa incidencia, qué hemos cambiado…
 
 ### Prioridades
@@ -100,11 +100,12 @@ Establecer un nivel de prioridad es esencial a la hora de conocer la gravedad de
 
 ### Etiquetas
 
-Las etiquetas también son importantes porque nos sirven para detectar el tipo de incidencia. Están clasificadas en cuatro tipos:
+Las etiquetas también son importantes porque nos sirven para detectar el tipo de incidencia. Están clasificadas en cinco tipos:
 1. **Invalid**: La etiqueta invalid se corresponde con aspectos que no parecen correctos. El nivel de prioridad suele ser baja o media.
-2. **Enhancement**: La etiqueta enhancement se identifica con mejoras, ya sea de nuevas entidades o solicitudes. El nivel de prioridad es media.
-3. **Bug**: La etiqueta bug indica que algo no está funcionando bien. El nivel de prioridad es alta.
-4. **Ui**: La etiqueta ui está relacionada con la interfaz de usuario. El nivel de prioridad puede ser cualquiera de los tres.
+2. **Documentation**: La etiqueta documentation, como su nombre propio indica, está relacionado con la documentación (ya sean mejoras o documentación añadida). El nivel de prioridad suele ser baja o media.
+3. **Enhancement**: La etiqueta enhancement se identifica con mejoras, ya sea de nuevas entidades o solicitudes. El nivel de prioridad es media.
+4. **Bug**: La etiqueta bug indica que algo no está funcionando bien. El nivel de prioridad es alta.
+5. **Ui**: La etiqueta ui está relacionada con la interfaz de usuario. El nivel de prioridad puede ser cualquiera de los tres.
 
 ## Gestión del Código Fuente (Yoana)
 
