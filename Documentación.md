@@ -21,6 +21,58 @@ TODO
 TODO
 ## Entorno de Desarrollo (José Carlos)
 
+En este apartado se describirá con detalle cuál ha sido el entorno de desarrollo utilizado para la elaboración del proyecto, indicando las versiones usadas y los pasos seguidos para su instalación, haciendo funcionar el sistema por completo. También se indicará si algún miembro del equipo de trabajo ha usado alguna tecnología diferente respecto a los demás y por qué motivo.
+
+### Pasos Previos
+
+En nuestro caso, hemos optado por desarrollar un proyecto relacionado con las jornadas InnoSoft, es decir, hemos trabajado con Evidentia en lugar de con Decide.
+
+Para desplegar Evidentia en local en la máquina que queramos trabajar, es necesario descargar e instalar diferentes softwares previos a la instalación de Evidentia en sí. A continuación, se enumeran los softwares necesarios con una breve descripción de cómo instalarlos, ya que estos procesos de instalación no tienen dificultad alguna.
+
+- VirtualBox: En primer lugar, será necesaria la instalación de una máquina virtual para poder trabajar con Evidentia, la versión elegida ha sido la 6.1.16. Para la instalación de este software debemos ejecutar el archivo de instalación y seguir los pasos indicados en la misma. Enlace de descarga: https://www.virtualbox.org/wiki/Downloads
+
+- Vagrant: En segundo lugar, necesitaremos instalar Vagrant, una herramienta para la creación y configuración de entornos de desarrollo virtualizados. La versión de Vagrant utilizada es la 2.2.10. Para su instalación solo es necesario ejecutar el archivo de instalación y seguir los pasos indicados. También debemos recalcar que será necesario reiniciar nuestras máquinas después de instalar Vagrant para completar el proceso de instalación. Enlace de descarga: https://www.vagrantup.com/downloads.html
+
+- Git: Por último, necesitaremos usar Git como software de control de versiones, en nuestro caso la versión 2.29.2. Para su instalación, al igual que con VirtualBox y Vagrant solo necesitaremos ejecutar el archivo de instalación y seguir los pasos que nos indiquen. Enlace de descarga: https://git-scm.com/download/win
+
+### Clonar el repositorio
+
+Una vez tengamos instalado todo el software descrito anteriormente debemos clonar en una carpeta personal el repositorio que usaremos durante el proyecto. En primer lugar, es importante recordar que se debe realizar un Fork sobre el repositorio facilitado por David Romero Organvídez (creador de Evidentia). 
+
+Repositorio facilitado por David: https://github.com/EGCETSII/evidentia.git
+
+Repositorio del grupo obtenido al hacer Fork: https://github.com/yoadimpen/evidentia.git
+
+Para clonar el repositorio usaremos el comando “git clone” seguido de la URL del repositorio que queramos usar. Una vez clonado el repositorio sobre el que trabajaremos podemos comenzar con la instalación de Evidentia en sí.
+
+### Instalación de Evidentia
+
+Los seis miembros del equipo de trabajo han usado el sistema operativo Windows para el desarrollo del proyecto, por tanto, se darán las indicaciones para instalar el software en este sistema operativo, aunque debemos indicar que Evidentia también puede instalarse en Mac y Linux. Se recomienda tener desactivado el Cortafuegos/Firewall, aunque en Windows no suele dar problemas. 
+
+El proceso de instalación de Evidentia no consta de muchos pasos, pero alguno de ellos puede conllevar un buen periodo de tiempo para su finalización como veremos a continuación, así que se recomienda tener paciencia para la instalación. Podríamos dividir este proceso de instalación en dos partes, la primera es la más tediosa de ella debido a su duración, pero en cuanto a dificultad no debe preocuparnos. Para llevar a cabo el primer paso de la instalación debemos entrar en la carpeta “evidentia”, la cual se encontrará en la carpeta en la que hayamos clonado nuestro repositorio, dentro de esta carpeta debemos localizar y clicar un archivo llamado install.bat (no confundir con el archivo install.sh). Una vez hagamos click se nos abrirá una ventana de comandos en la cual debemos elegir la opción número 3, virtualbox. Luego solo debemos esperar, aunque como indicamos anteriormente este es el paso más tedioso ya que puede tardar más de 30 minutos en finalizar.
+
+Una vez concluido el paso anterior debemos localizar el archivo host.bat en la misma carpeta “evidentia” del paso anterior. Una vez encontremos ese archivo deberemos ejecutarlo como administrador haciendo click con el botón derecho del ratón; esto sirve para habilitar un acceso más sencillo a través del navegador, ya que podremos visualizar Evidentia buscando en nuestro navegador “evidentia.test”, en caso contrario tendríamos que usar “192.168.10.10”, lo cual es más difícil de recordar.
+
+Si se ha encontrado algún problema con la instalación puede visitar está página de ayuda: https://github.com/drorganvidez/evidentia/wiki/6.-Problemas-durante-la-instalaci%C3%B3n
+
+### Comprobación
+
+Una vez en “evidentia.test” podremos iniciar sesión con algunos usuarios creados por defecto como los siguientes: 
+
+ESTUDIANTE
+Usuario: alumno1
+Pass: alumno1
+
+PROFESOR
+Usuario: profesor1
+Pass: profesor1
+
+Por último, para cada vez que queramos arrancar la máquina debemos ejecutar el comando “vagrant up” desde la carpeta “homestead” dentro de “evidentia”; y para parar la máquina “vagrant halt” de forma análoga a lo anterior.
+
+### Editor de código fuente
+
+Para finalizar este apartado nos queda por añadir que todo el equipo de trabajo decidió usar por unanimidad Visual Studio Code para editar el código necesario, en concreto la versión 1.51.1.
+
 TODO
 ## Gestión de Incidencias (Ignacio)
 
