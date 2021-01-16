@@ -30,7 +30,7 @@ En la siguiente tabla se indican los resultados obtenidos para cada uno de los a
 |**Miembro del Equipo**|**Horas**|**Commits**|**Líneas Código**|**Tests**|**Issues**|**Incremento**|
 |----------------------|---------|-----------|-----------------|---------|----------|--------------|
 |[Dimitrova Penkova, Yoana](https://github.com/yoadimpen)           |46|15|429|5|6|El incremento funcional ha sido añadir una agenda de contactos a cada usuario para que pueda gestionar sus comunicaciones de forma cómoda.|
-|[Fernández Fernández, Adrián](https://github.com/AdrinFdez)        |X|X|X|X|X|Descripción breve|
+|[Fernández Fernández, Adrián](https://github.com/AdrinFdez)        |X|15|250|5|6|Descripción breve|
 |[González García, José Carlos](https://github.com/josgongar12)     |X|X|X|X|X|Descripción breve|
 |[Jiménez Ponce, Tomás Alberto](https://github.com/TomasJP95)       |X|X|X|X|X|Descripción breve|
 |[Rodríguez Osorio, Marcos](https://github.com/marrodoso)           |X|X|X|X|X|Descripción breve|
