@@ -5,13 +5,22 @@ TODO
 
 |**Miembro del Equipo**|**Horas**|**Commits**|**Líneas Código**|**Tests**|**Issues**|**Incremento**|
 |----------------------|---------|-----------|-----------------|---------|----------|--------------|
-|[Dimitrova Penkova, Yoana](https://github.com/yoadimpen)           |X|X|X|X|X|Descripción breve|
+|[Dimitrova Penkova, Yoana](https://github.com/yoadimpen)           |46|15|429|5|6|El incremento funcional ha sido añadir una agenda de contactos a cada usuario para que pueda gestionar sus comunicaciones de forma cómoda.|
 |[Fernández Fernández, Adrián](https://github.com/AdrinFdez)        |X|X|X|X|X|Descripción breve|
 |[González García, José Carlos](https://github.com/josgongar12)     |X|X|X|X|X|Descripción breve|
 |[Jiménez Ponce, Tomás Alberto](https://github.com/TomasJP95)       |X|X|X|X|X|Descripción breve|
 |[Rodríguez Osorio, Marcos](https://github.com/marrodoso)           |X|X|X|X|X|Descripción breve|
 |[Sanabria Alonso de Caso, Ignacio](https://github.com/ignsanalo)   |X|X|X|X|X|Descripción breve|
 |**TOTAL**|   |   |   |   |   |
+
+Para el desempeño de los miembros del equipo se adjuntan las siguientes evidencias:
+
+* Dimitrova Penkova, Yoana: [Informe personal de Toggl](https://hdvirtual.us.es/discovirt/index.php/s/j8WY2wjng2awfLp)
+* Fernández Fernández, Adrián: 
+* González García, José Carlos: 
+* Jiménez Ponce, Tomás Alberto: 
+* Rodríguez Osorio, Marcos: 
+* Sanabria Alonso de Caso, Ignacio: 
 
 ## Descripción del Sistema (Marcos)
 
