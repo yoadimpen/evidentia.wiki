@@ -18,7 +18,39 @@ TODO
 TODO
 ## Visión Global del Proceso de Desarrollo (Tomás)
 
-TODO
+En este apartado se dará una visión general del proceso de desarrollo utilizado para realizar los incrementos junto con las herramientas utilizadas. Es importante aclarar este punto debido a que, de esta manera, podemos establecer una metodología de trabajo común para que todos los miembros podamos llevar las mismas pautas en el desarrollo. Además, facilitaría la incorporación de nuevos integrantes al grupo ya que podrían disponer de un guía de trabajo y, de esta forma, sería más amena su integración.
+
+Posteriormente, se expondrá un ejemplo de una funcionalidad añadida al sistema y una explicación sobre cómo se abordaría todo el ciclo hasta tener el cambio en producción para tener también un caso práctico como guía.
+
+## Visión general del proceso
+Primero, se debe realizar la instalación del entorno de desarrollo el cuál será explicado posteriormente en el apartado “Entorno de desarrollo”. Una vez realizado el paso anterior, cada uno de los integrantes del equipo de trabajo deberán de crear una rama a partir de la rama “develop” donde cada uno realizará sus propios incrementos. Al estar usando GitFlow como estilo de trabajo y la rama “master” como producción, se integrarán los cambios en la rama “develop”, anteriormente mencionada, para luego poder corregir posibles errores surgidos a raíz de la unión de todas las funcionalidades desarrolladas a lo largo del tiempo y, una vez que se hayan corregido los errores originados y que esté todo listo para poder presentar el proyecto, subir el proyecto a producción.
+
+Después de crear las ramas de trabajo, se descargará cada uno su rama en su equipo local con los comandos de Git mediante símbolo de sistema. Una vez traída la rama, se introducirá los comandos oportunos para comprobar si hay cambios en la rama “develop, que a partir de ahora la llamaremos preproducción, y, en el caso de que haya cambios, traerlos a la rama de trabajo local para poder evitar cualquier tipo de desactualización.
+
+Luego de haber realizado el proceso anterior, los desarrolladores ya estarían listos para comenzar a implementar sus tareas. En este proceso de desarrollo del código de las tareas, estas constarán del propio desarrollo de la funcionalidad, las pruebas oportunas e incidencias encontradas tanto en el código de la propia funcionalidad como en el código del sistema, y a su vez, se debe de ir realizando subidas de código de forma paulatina a GitHub mediante los comandos de Git oportunos. Este tipo de metodología de subida de código es debido a que se debe realizar una integración continua.
+
+Una vez subido el código, se debe realizar “merge” con la rama de preproducción para ir uniendo el trabajo de todos los integrantes, en esta acción se lanzará una herramienta de integración continua, de la cual hablaremos posteriormente, llamada “GitHub actions”. Al haberlo juntado todo, se comprobará que no exista ningún error. Después de realizar la comprobación y dejarlo todo listo para realizar el despliegue, se realizará otro “merge” con producción para realizar la acción de despliegue mencionada anteriormente. Para este despliegue se utilizará la herramienta “Evidentia cloud”, de la cual hablaremos después.
+
+## Herramientas utilizadas
+
+Las herramientas utilizadas son “GitHub actions” y “Evidentia cloud”.
+
+Para realizar la integración continua hemos usado “GitHub actions” como variante a “TravisCI” ya que venía integrado en el propio proyecto. Esta herramienta se lanza cuando se realiza un “merge” con otra rama. Cuando se lanza, la misma herramienta realiza varias acciones, entre las cuales están la instalación de las dependencias de los composer, prepara la aplicación o recorre lo tests. En el caso de que todas las acciones que lanza la herramienta terminen con éxito, saldrá un tick verde al lado de la información del “merge” que nos indica que vamos realizando integración continua. En el caso de que no terminase con éxito, aparecerá una cruz roja y debemos de comprobar que ha fallado y solucionarlo.
+
+Para llevar a cabo el despliegue hemos utilizado “Evidentia cloud”, que viene preparada en el propio proyecto, como variante a “Heroku” propuesta para el proyecto “decide“. Al tener ya todo preparado en la rama de producción y la release, se accederá a la url “deploy.evidentia.cloud” en la cual se tendrá que hacer login con unas credenciales proporcionadas previamente. Ya una vez con la sesión iniciado se tendrá que indicar el repositorio de GitHub que se quiere desplegar a partir de su link. Por último, se selecciona el botón “Desplegar el proyecto” y la propia herramienta comenzará a funcionar. Ya en el proceso de despliegue, la herramienta irá haciendo sus comprobaciones y, si todo ha ido correctamente, se nos indicará que todo ha funcionado correctamente y nuestro sistema quedará desplegado y listo para mostrar.
+
+## Ejemplo de funcionalidad 
+
+Vamos a tomar como funcionalidad la creación de una agenda. El integrante del grupo que realice la funcionalidad primero debe crear una rama a partir de “develop” en GitHub para poder trabajar en ella. Luego creará una rama en local con el mismo nombre y, con los comandos necesarios, la asociará a la rama creada previamente. Una vez asociada, debe comprobar si hay algún tipo de actualización en el repositorio y, en caso de que la haya, traérsela para poder trabajar con el proyecto actualizado.
+
+A partir de este punto el proyecto está listo para ser desarrollado. El compañero comenzará a desarrollar las clases, las funciones, los controladores y las vistas necesarias para realizar su funcionalidad. Además, posteriormente, se desarrollará las incidencias y los tests pertinentes. Los test serán probados antes de ser subidos cerciorarse de que funcionen correctamente y no de fallo la herramienta de integración continua.
+
+Como se ha mencionado en los apartados anteriores, estos incrementos deberán ser subidos paulatinamente para ir favoreciendo la integración continua y que no haya demasiados conflictos.
+
+Cuando las tareas vayan siendo realizadas y subidas a la rama de trabajo, se debe de ir haciendo “merge” con la rama de preproducción para que se integren con las demás funcionalidades. En cada “merge”, la herramienta de integración continua se lanzará y realizará las acciones pertinentes. Si todas las acciones se realizan correctamente, la herramienta considerará que se está realizando bien la integración y mostrará un tick verde en la rama de preproducción. En el caso contrario, mostrará una cruz roja que indicará que algo ha fallado, como por ejemplo el lanzamiento de los tests, y se debe corregir.
+
+En el momento en el que todas las tareas estén bien integradas en el entorno de proproducción y todo el sistema esté comprobado y sin errores, se subirá el proyecto a producción donde se considerará ya finalizado el desarrollo de tareas. Cuando el proyecto se encuentre en este estado, se realizará una realease previamente al despliegue y, a continuación, se iniciará el despliegue mediante la herramienta “Evidentia cloud” que seguirá el siguiente procedimiento, se accederá a la url “deploy.evidentia.cloud”, dondese tendrá  que hacer login con las credenciales que se nos ha proporcionado. A continuación, se indicaría el link del repositorio de GitHub que, en nuestro caso, sería “https://github.com/yoadimpen/evidentia.git” y, para finalizar, se seleccionaría el botón “Desplegar el proyecto”. Una vez finalizado, y si todo ha funcionado correctamente, se nos proporcionará un link con el cual podremos acceder a nuestro sistema ya desplegado.
+
 ## Entorno de Desarrollo (José Carlos)
 
 En este apartado se describirá con detalle cuál ha sido el entorno de desarrollo utilizado para la elaboración del proyecto, indicando las versiones usadas y los pasos seguidos para su instalación, haciendo funcionar el sistema por completo. También se indicará si algún miembro del equipo de trabajo ha usado alguna tecnología diferente respecto a los demás y por qué motivo.
