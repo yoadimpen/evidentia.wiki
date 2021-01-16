@@ -193,6 +193,12 @@ Como última observación, el desarrollador deberá haber incluido las pruebas n
 
 Este procedimiento se debe seguir para cualquier cambio que se requiera dentro del proyecto. Se incluye la siguiente flexibilidad: si el cambio en cuestión es menor y no afecta a la parte funcional del producto, podrá realizarse en una rama nueva a través de la página de GitHub sin necesidad de crear una copia local. 
 
+### Código necesario para el despliegue
+
+Aunque esta parte se desarrollará con más detalle en una sección próxima, hemos visto oportuno mencionar cierta parte aquí.
+
+La razón de ello es que el proyecto de Evidentia incluía un archivo de configuración para utilizar la herramienta de integración continua GitHub Actions pero en dicho archivo había una incompatibilidad de versiones en algunos paquetes que necesitaba Evidentia para funcionar. Decidimos documentar todo este proceso como una incidencia más, en concreto la ID006, pero hemos de indicar que se ha seguido la misma estrategia de ramificación. Como ya se ha comentado, se puede encontrar más información sobre este percance en la próxima sección de 'Gestión de Liberaciones, Despliegue y Entregas'.
+
 ## Gestión de la Construcción e Integración Continua (Adrián)
 
 TODO
