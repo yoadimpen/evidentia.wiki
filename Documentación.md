@@ -1,5 +1,30 @@
 # Resumen Ejecutivo
 
+Esta página de la Wiki de GitHub incluye toda la documentación necesaria elaborada por el equipo de trabajo durante la realización de nuestro proyecto, en que hemos añadido varias implementaciones a la herramienta Evidentia usada para las jornadas InnoSoft.
+En los siguientes apartados se indica toda la información necesaria sobre nuestro proyecto, a continuación, os dejamos un pequeño índice con todos los contenidos para comodidad del lector:
+
+- Descripción del sistema
+- Visión global del proceso de desarrollo
+- Entorno de desarrollo
+- Gestión de incidencias
+- Gestión del código fuente
+- Gestión de la construcción e integración continua
+- Gestión de liberaciones, despliegue y entregas
+- Ejercicio de propuesta de cambio
+- Conclusiones de trabajo futuro
+
+Pero antes de entrar en detalle con los anteriores apartados queremos explicar resumidamente lo hecho en nuestro trabajo y cómo se ha hecho. Para ello indicaremos algunos datos fundamentales que se han tenido en cuenta durante el desarrollo del proyecto y que ayudan a gestionarlo de una forma más adecuada. A continuación, exponemos los datos necesarios y algunos detalles sobre ellos:
+
+- Miembro del equipo: Se indica el nombre completo del miembro del equipo de trabajo, para este proyecto el equipo contaba con seis integrantes.
+- Horas: Se indican las horas de trabajo realizadas por cada miembro del equipo durante el desarrollo del proyecto, esto incluye todas las horas consumidas para realizar el incremento funcional (en nuestro caso contando las horas usadas para aprender nuevas tecnologías), la suma de las horas de todas las reuniones del equipo de trabajo, las horas para la realización de documentación y las horas utilizadas para otros procesos de gestión del proyecto como la creación de incidencias, la integración continua o el despliegue.
+- Commits: Se indica el número de commits realizado por cada miembro del equipo de trabajo durante la realización del proyecto al repositorio del grupo.
+- LoC: Se indican las líneas de código producidas por cada miembro del equipo de trabajo para realizar sus implementaciones.
+- Test: Se indican las pruebas realizados por cada miembro del equipo de trabajo durante el proyecto.
+- Issues: Se indica el número de incidencias gestionadas por cada miembro del equipo de trabajo.
+- Incremento: Se indica brevemente el incremento funcional que ha desarrollado cada miembro del equipo de trabajo.
+
+En la siguiente tabla se indican los resultados obtenidos para cada uno de los anteriores apartados por cada miembro del equipo de trabajo y también se muestra una estadística del número total de cada dato sumando todos los datos de los miembros del grupo. Por último, se incluyen enlaces para dejar evidencias de donde proceden los indicadores obtenidos.
+
 TODO
 ## Indicadores del Proyecto
 
