@@ -25,7 +25,6 @@ Pero antes de entrar en detalle con los anteriores apartados queremos explicar r
 
 En la siguiente tabla se indican los resultados obtenidos para cada uno de los anteriores apartados por cada miembro del equipo de trabajo y también se muestra una estadística del número total de cada dato sumando todos los datos de los miembros del grupo. Por último, se incluyen enlaces para dejar evidencias de donde proceden los indicadores obtenidos.
 
-TODO
 ## Indicadores del Proyecto
 
 |**Miembro del Equipo**|**Horas**|**Commits**|**Líneas Código**|**Tests**|**Issues**|**Incremento**|
@@ -46,6 +45,10 @@ Para el desempeño de los miembros del equipo se adjuntan las siguientes evidenc
 * Jiménez Ponce, Tomás Alberto: 
 * Rodríguez Osorio, Marcos: 
 * Sanabria Alonso de Caso, Ignacio: 
+
+### Integración con otros equipos
+
+Nuestro equipo de trabajo no ha llevado a cabo la integración con otros equipos durante la realización del proyecto.
 
 ## Descripción del Sistema (Marcos)
 
