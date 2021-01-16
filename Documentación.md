@@ -31,7 +31,7 @@ En la siguiente tabla se indican los resultados obtenidos para cada uno de los a
 |----------------------|---------|-----------|-----------------|---------|----------|--------------|
 |[Dimitrova Penkova, Yoana](https://github.com/yoadimpen)           |46|15|429|5|6|El incremento funcional ha sido añadir una agenda de contactos a cada usuario para que pueda gestionar sus comunicaciones de forma cómoda.|
 |[Fernández Fernández, Adrián](https://github.com/AdrinFdez)        |X|X|X|X|X|Descripción breve|
-|[González García, José Carlos](https://github.com/josgongar12)     |61|11|X|7|6|El incremento ha consistido en añadir estadísticas relacionadas con las evidencias de los alumnos en el dashboard del profesor.|
+|[González García, José Carlos](https://github.com/josgongar12)     |61|11|291|7|6|El incremento ha consistido en añadir estadísticas relacionadas con las evidencias de los alumnos en el dashboard del profesor.|
 |[Jiménez Ponce, Tomás Alberto](https://github.com/TomasJP95)       |X|15|310|5|6|El incremento ha sido la adición de dos paneles informativos sobre las reuniones y subcomités para el profesor en su propio dashboard.|
 |[Rodríguez Osorio, Marcos](https://github.com/marrodoso)           |X|X|X|X|X|Descripción breve|
 |[Sanabria Alonso de Caso, Ignacio](https://github.com/ignsanalo)   |X|X|X|X|X|Descripción breve|
