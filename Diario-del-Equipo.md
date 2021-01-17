@@ -148,3 +148,106 @@
 
 * Acuerdos:
   * No se realizan acuerdos
+
+## Acta Reunión 07-01-2020 18:35h - 19:44h
+
+* Asistentes:
+  * [Dimitrova Penkova, Yoana](https://github.com/yoadimpen)
+  * [Fernández Fernández, Adrián](https://github.com/AdrinFdez)
+  * [González García, José Carlos](https://github.com/josgongar12)
+  * [Jiménez Ponce, Tomás Alberto](https://github.com/TomasJP95)
+  * [Rodríguez Osorio, Marcos](https://github.com/marrodoso)
+  * [Sanabria Alonso de Caso, Ignacio](https://github.com/ignsanalo)
+
+
+* Motivo:
+  * Realización de defensa M2
+  * Revisión del estado de los incrementos.
+
+* Acuerdos:
+  * No se realizan acuerdos
+
+## Acta Reunión 09-01-2020 18:00h - 18:45h
+
+* Asistentes:
+  * [Dimitrova Penkova, Yoana](https://github.com/yoadimpen)
+  * [González García, José Carlos](https://github.com/josgongar12)
+  * [Jiménez Ponce, Tomás Alberto](https://github.com/TomasJP95)
+  * [Rodríguez Osorio, Marcos](https://github.com/marrodoso)
+  * [Sanabria Alonso de Caso, Ignacio](https://github.com/ignsanalo)
+
+
+* Motivo:
+  * Revisión del estado de los incrementos.
+  * Planificación de la documentación a entregar
+
+* Acuerdos:
+  * AC-007: Definición de formato de configuración de issues
+  * AC-008: Reparto de Documentación para el M3:
+    * Dimitrova Penkova, Yoana -> Gestión de Código Fuente
+    * Fernández Fernández, Adrián -> Gestión de la Construcción e Integración Continua
+    * González García, José Carlos -> Entorno de Desarrollo
+    * Jiménez Ponce, Tomás Alberto -> Visión Global del Proceso de Desarrollo
+    * Rodríguez Osorio, Marcos -> Descripción del Sistema
+    * Sanabria Alonso de Caso, Ignacio -> Gestión de Incidencias
+    * La tabla en la sección de Indicadores del Proyecto debe ser actualizada por cada miembro del equipo cuando lo crea conveniente.
+
+## Acta Reunión 13-01-2020 19:00h - 20:00h
+
+* Asistentes:
+  * [Dimitrova Penkova, Yoana](https://github.com/yoadimpen)
+  * [Fernández Fernández, Adrián](https://github.com/AdrinFdez)
+  * [González García, José Carlos](https://github.com/josgongar12)
+  * [Jiménez Ponce, Tomás Alberto](https://github.com/TomasJP95)
+  * [Rodríguez Osorio, Marcos](https://github.com/marrodoso)
+  * [Sanabria Alonso de Caso, Ignacio](https://github.com/ignsanalo)
+
+
+* Motivo:
+  * Revisión del estado de los incrementos.
+  * Planificación de organización para el video
+
+* Acuerdos:
+  * No se realizan acuerdos
+
+## Acta Reunión 16-01-2020 12:00h - 15:04h
+
+* Asistentes:
+  * [Dimitrova Penkova, Yoana](https://github.com/yoadimpen)
+  * [Fernández Fernández, Adrián](https://github.com/AdrinFdez)
+  * [González García, José Carlos](https://github.com/josgongar12)
+  * [Jiménez Ponce, Tomás Alberto](https://github.com/TomasJP95)
+  * [Rodríguez Osorio, Marcos](https://github.com/marrodoso)
+  * [Sanabria Alonso de Caso, Ignacio](https://github.com/ignsanalo)
+
+
+* Motivo: Preparación de M3 y despliegue
+
+* Acuerdos:
+  * No se realizan acuerdos
+
+## Acta Reunión 17-01-2020 11:30h - 15:30h
+
+* Asistentes:
+  * [Dimitrova Penkova, Yoana](https://github.com/yoadimpen)
+  * [Fernández Fernández, Adrián](https://github.com/AdrinFdez)
+  * [González García, José Carlos](https://github.com/josgongar12)
+  * [Jiménez Ponce, Tomás Alberto](https://github.com/TomasJP95)
+  * [Rodríguez Osorio, Marcos](https://github.com/marrodoso)
+  * [Sanabria Alonso de Caso, Ignacio](https://github.com/ignsanalo)
+
+
+* Motivo:
+  * Resolución del problema de despliegue
+  * Definición del cambio a implementar en defensa M3
+  * Organización de la coordinación en la defensa m3
+  * Rellenar el formulario de entrega M3
+
+* Acuerdos:
+  * AC-009: El orden de presentación del cambio en la defensa será tal que:
+    * Sanabria Alonso de Caso, Ignacio -> Issue
+    * González García, José Carlos -> Código
+    * Rodríguez Osorio, Marcos -> Código
+    * Dimitrova Penkova, Yoana -> Merge
+    * Fernández Fernández, Adrián -> GitHub Actions
+    * Jiménez Ponce, Tomás Alberto -> Despliegue
