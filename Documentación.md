@@ -29,7 +29,7 @@ En la siguiente tabla se indican los resultados obtenidos para cada uno de los a
 
 |**Miembro del Equipo**|**Horas**|**Commits**|**Líneas Código**|**Tests**|**Issues**|**Incremento**|
 |----------------------|---------|-----------|-----------------|---------|----------|--------------|
-|[Dimitrova Penkova, Yoana](https://github.com/yoadimpen)           |46|16|429|5|7|El incremento funcional ha sido añadir una agenda de contactos a cada usuario para que pueda gestionar sus comunicaciones de forma cómoda.|
+|[Dimitrova Penkova, Yoana](https://github.com/yoadimpen)           |52|16|429|5|7|El incremento funcional ha sido añadir una agenda de contactos a cada usuario para que pueda gestionar sus comunicaciones de forma cómoda.|
 |[Fernández Fernández, Adrián](https://github.com/AdrinFdez)        |51|11|943|5|6|Realizar una planificación de reunión, accesible por los participantes|
 |[González García, José Carlos](https://github.com/josgongar12)     |59|11|291|7|6|El incremento ha consistido en añadir estadísticas relacionadas con las evidencias de los alumnos en el dashboard del profesor.|
 |[Jiménez Ponce, Tomás Alberto](https://github.com/TomasJP95)       |51|15|310|5|6|El incremento ha sido la adición de dos paneles informativos sobre las reuniones y subcomités para el profesor en su propio dashboard.|
@@ -39,12 +39,19 @@ En la siguiente tabla se indican los resultados obtenidos para cada uno de los a
 
 Para el desempeño de los miembros del equipo se adjuntan las siguientes evidencias:
 
-* Dimitrova Penkova, Yoana: [Informe personal de Toggl](https://hdvirtual.us.es/discovirt/index.php/s/j8WY2wjng2awfLp)
+* Dimitrova Penkova, Yoana: [Informe personal de Toggl](https://hdvirtual.us.es/discovirt/index.php/s/bDozSEw3oHfJCXM)
 * Fernández Fernández, Adrián: [Informe personal de Toggl](https://uses0-my.sharepoint.com/:b:/g/personal/adrferfer1_alum_us_es/EZ2MjUQiY2hPpOh25I5PBIMBWrolR898GR0DOIzACqFDWw?e=K2Cshq)
 * González García, José Carlos: 
 * Jiménez Ponce, Tomás Alberto: [Informe personal de Toggl](https://hdvirtual.us.es/discovirt/index.php/s/9oxbdnwbSyFpLJj)
 * Rodríguez Osorio, Marcos: 
 * Sanabria Alonso de Caso, Ignacio: [Informe personal de Toggl](https://hdvirtual.us.es/discovirt/index.php/s/WiHQri4C8QSTP6f)
+
+A continuación se añaden evidencias de los commits e issues realizados:
+
+* [Commits del último mes](https://github.com/yoadimpen/evidentia/pulse/monthly)
+* [Issues cerradas porque se han finalizado](https://github.com/yoadimpen/evidentia/issues?q=is%3Aissue+is%3Aclosed)
+
+Como observación, comentamos que salvo la incidencia relacionada con la propuesta de cambio indicada, todas las demás, al solucionarse se cerraron con un mensaje de solución.
 
 ### Integración con otros equipos
 
