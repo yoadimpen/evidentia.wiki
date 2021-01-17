@@ -453,7 +453,7 @@ Establecer un nivel de prioridad es esencial a la hora de conocer la gravedad de
 
 ### Etiquetas
 
-Las etiquetas también son importantes porque nos sirven para detectar el tipo de incidencia. Están clasificadas en seistipos:
+Las etiquetas también son importantes porque nos sirven para detectar el tipo de incidencia. Están clasificadas en seis tipos:
 
 1. **Invalid**: La etiqueta invalid se corresponde con aspectos que no parecen correctos. El nivel de prioridad suele ser baja o media.
 2. **Documentation**: La etiqueta documentation, como su nombre propio indica, está relacionado con la documentación (ya sean mejoras o documentación añadida). El nivel de prioridad suele ser baja o media.
