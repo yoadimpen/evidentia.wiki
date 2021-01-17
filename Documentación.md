@@ -67,6 +67,8 @@ Para la realización de funcionalidades en Evidentia, es necesaria la creación 
 Por ejemplo veamos la creación de la entidad Note. En primer lugar se deberá de crear el modelo siguiendo el siguiente comando en la consola, dentro de Laravel.
 Php artisan make:model Note
 Esto creará el modelo Note, acto seguido se deberá de completar el modelo.
+
+```
 class Note extends Model
 {
     protected $table = "notes";
@@ -78,21 +80,24 @@ class Note extends Model
         return $this->belongsTo('App\User');
     }
 }
+```
+
 
 Se debe tener en cuenta si un modelo tiene relación con un User, si es así, se deberá de reflejar en el modelo User.
 
-
-
+```
 class User extends Authenticatable
 {
 //Notas
     public function notes(){
         return $this->hasMany('App\Note');
    }
+```
 
 Una vez hecho esto, se deberá de migrar el modelo a la base de datos mediante el siguiente comando.
 Php artisan make:migration CreateNotesTable --create=notes --path database/migrations/develop
 Esto nos creará una tabla la cual tendrá los atributos que le impongamos.
+```
 class CreateNotesTable extends Migration
 {
     /**
@@ -122,12 +127,11 @@ class CreateNotesTable extends Migration
         Schema::dropIfExists('notes');
     }
 }
-
-
-
+```
 
 El siguiente paso es crear el seeder, un seeder contiene un metodo por defecto, run. Este método se llama cuando se ejcuta el db:seed, comando Artisan. Dentro del método run, se puede insertar datos en la base de datos como se desee. En nuestro caso el seeder para la instancia de desarrollo se encuentra en database/seeds/DevelopSeed.php, y el ejemplo para Note es el siguiente:
- DB::table('notes')->insert([
+```
+        DB::table('notes')->insert([
             'user_id' => 1,
             'title' => "Esto es un título",
             'date' => "13/01/2021",
@@ -135,11 +139,13 @@ El siguiente paso es crear el seeder, un seeder contiene un metodo por defecto, 
             'created_at' => Carbon::now()->format('Y-m-d H:i:s'),
             'updated_at' => Carbon::now()->format('Y-m-d H:i:s')
         ]);
+```
 
 Hay que tener en cuenta que cada vez que se haga una modificación en las migraciones y los seeders hay que ejecutar el siguiente comando:
 Php artisan evidentia:reloadinstances
 Este comando borra por completo las instancias y vuelve a ejecutar todas las migraciones de la carpeta Develop. 
 Una vez realizado esto, debemos de realizar el enrutamiento, para realizar las peticiones PHP. Los enrutamientos se encuentran en routes/web.php. Aquí las rutas de Notes.
+```
 // Listar las notas
     Route::get('note/list', 'NoteController@list')->name('note.list');
     // Crear una nota
@@ -150,10 +156,12 @@ Una vez realizado esto, debemos de realizar el enrutamiento, para realizar las p
     Route::post('note/save', 'NoteController@save')->name('note.save');
     // Eliminar una nota
     Route::post('note/remove', 'NoteController@remove')->name('note.remove');
+```
 
 Como se puede observar, se pueden crear rutas para el listado, creación, edición y eliminación de cualquier modelo. 
 Se puede ver que existen dos rutas para crear, editar y solamente una para eliminar, esto se debe a que cuando se ingresa en el formulario se hace una petición Get y cuando se crea o se edita se hace una petición Post.
-Cabe destacar que existe el método middleweare en las rutas, este método está en medio de la petición HTTP y cuando llega una petición, según la condición, la deja pasar o no. Aquí vemos un ejemplo de una ruta con middleweare
+Cabe destacar que existe el método middleweare en las rutas, este método está en medio de la petición HTTP y cuando llega una petición, según la condición, la deja pasar o no. Aquí vemos un ejemplo de una ruta con middleweare:
+```
 // Solo visibles para profesores y presidentes
     Route::middleware(['checkroles:LECTURE|PRESIDENT'])->group(function () {
         Route::middleware(['checknotnull:User'])->group(function () {
@@ -161,17 +169,21 @@ Cabe destacar que existe el método middleweare en las rutas, este método está
         });
         Route::get('/profiles/view/{id_user}/evidence/{id_evidence}','ProfileController@evidences_view')->name('profiles.view.evidence');
     });
+```
 
 En este caso lo que hace es comprobar si se ha iniciado sesión como profesor o presiente, y si es así, le deja pasar.
 Este proceso de enrutado está en la parte del backend, en el frontend hay que implementar los componentes de Laravel que son los elementos del menú. Estos componentes se encuentran en resources/views/components/
 Veamos un ejemplo de un componente en el menú de alumno denominado menustudent, que se encuentra en resources/views/components/menus/menustudent
+```
 <x-li route="note.create" icon='far fa-sticky-note' name="Crear nota"/>
-            <x-li route="note.list" icon='fas fa-sticky-note' name="Mis notas"/>
+<x-li route="note.list" icon='fas fa-sticky-note' name="Mis notas"/>
+```
 
 Ahora nos vamos a centrar en la creación del controlador. Un controlador se puede crear con el siguiente comando:
 Php artisan: make:controller NoteController
 El controlador se creará en app/Http/Controllers
 En el controlador se crearán las funciones necesarias para las vistas, que veremos más adelante. Por ejemplo veamos la función listar de notas:
+```
 // Listar las notas
 
     public function list()
@@ -179,8 +191,10 @@ En el controlador se crearán las funciones necesarias para las vistas, que vere
         $notes = Auth::user()->notes;
         return view('note.list',['notes' => $notes]);
     }
+```
 
-La función crear una nota 
+La función crear una nota:
+```
 // Crear una nota
 
     public function create()
@@ -208,9 +222,10 @@ La función crear una nota
         return redirect()->route('note.list',\Instantiation::instance())->with('success', 'Nota creada con éxito.');
 
     }
+```
 
-
-La función editar una nota 
+La función editar una nota:
+```
 // Editar una nota
 
     public function edit($instance, $id)
@@ -237,12 +252,12 @@ La función editar una nota
         $note->save();
 
         return redirect()->route('note.list',\Instantiation::instance())->with('success', 'Nota actualizada con éxito.');
-
     }
+```
 
+Y por último la función borrar una nota:
 
-Y por último la función borrar una nota
-
+```
     // Borrar una nota
     public function remove(Request $request)
     {
@@ -254,19 +269,16 @@ Y por último la función borrar una nota
         return redirect()->route('note.list',\Instantiation::instance())->with('success', 'Nota eliminada con éxito.');
 
     }
+```
 
 Una vez visto los controladores veamos las vistas. Las vistas se guardan en resources/views, y se desarrollan en HTML. En nuestro caso, creamos dos archivos llamado list.blade.php y createandedit.blade.php. 
 En list.blade.php se muestran todos los datos del modelo que nos haga falta extraer de la base de datos para mostrar por pantalla.
 En createandedit.blade.php se crea en pantalla las peticiones que hayamos creado en los controladores, ya sea editar, crear o eliminar. 
 
-
-
 Una vez creada esta funcionalidad pasamos a explicar su funcionamiento.
 -	Primero iniciaremos sesión como Alumno, una vez dentro, podemos visualizar en el menú de la izquierda la opción de crear nota. 
 -	Accedemos a él y rellenaremos los campos establecidos para la creación de la nota.
 -	Una vez creada, nos redireccionará a la vista de la lista de Notas, la cual nos dará la opción de editar o borrar la nota.
-
-
 
 Cambios en el proyecto.
 -	Se ha implementado una nueva función en el dashboard del profesor que consiste en mostrar evidencias relacionadas con las estadísticas de los alumnos.
@@ -276,8 +288,6 @@ Cambios en el proyecto.
 -	Se ha implementado un nuevo CRUD en el que el alumno puede gestionar una valoración sobre un comité.
 -	Se ha implementado un nuevo CRUD en el que el alumno puede gestionar una lista de contactos.
 
-
-TODO
 ## Visión Global del Proceso de Desarrollo
 
 En este apartado se dará una visión general del proceso de desarrollo utilizado para realizar los incrementos junto con las herramientas utilizadas. Es importante aclarar este punto debido a que, de esta manera, podemos establecer una metodología de trabajo común para que todos los miembros podamos llevar las mismas pautas en el desarrollo. Además, facilitaría la incorporación de nuevos integrantes al grupo ya que podrían disponer de un guía de trabajo y, de esta forma, sería más amena su integración.
@@ -353,6 +363,7 @@ Si se ha encontrado algún problema con la instalación puede visitar está pág
 
 Una vez en “evidentia.test” podremos iniciar sesión con algunos usuarios creados por defecto como los siguientes: 
 
+```
 ESTUDIANTE
 Usuario: alumno1
 Pass: alumno1
@@ -360,6 +371,7 @@ Pass: alumno1
 PROFESOR
 Usuario: profesor1
 Pass: profesor1
+```
 
 Por último, para cada vez que queramos arrancar la máquina debemos ejecutar el comando “vagrant up” desde la carpeta “homestead” dentro de “evidentia”; y para parar la máquina “vagrant halt” de forma análoga a lo anterior.
 
@@ -545,7 +557,7 @@ services:
 
 Aún así, a la hora de usarlo en nuestro proyecto, GitHub Actions parecía no estar bien configurado ya que a la hora de realizar los pull request devolvía errores en el procesado de la rama. Tras comentar dicha problemática con el desarrollador principal ([David Romero Organvídez](https://github.com/drorganvidez)) nos explicó el porqué de estos errores.
 
-!(Errores Actions)[https://user-images.githubusercontent.com/37580921/104848911-4730c400-58e7-11eb-90d5-cb05c0e11640.png]
+![Errores Actions](https://user-images.githubusercontent.com/37580921/104848911-4730c400-58e7-11eb-90d5-cb05c0e11640.png)
 
 Para la correcta integración de GitHub Actions en nuestro proyecto, es necesario que se elimine el archivo composer.lock que recibimos por defecto, además de actualizar la configuración del archivo YALM anteriormente mencionado “ci.yml” y la versión php en el archivo “composer.json” para que se pueda soportar la versión 8.0.0. Concretamente, es necesario añadir al archivo YALM el apartado “composer update” en los pasos de construcción de la máquina virtual.
 
@@ -667,13 +679,13 @@ Esta tarea tiene relación con 3 del total de incrementos realizados:
 
 Para ello, se han seguido los siguientes pasos:
 
-Paso 1: Se ha creado la incidencia ID033, siguiendo el nombrado que se ha ido adoptando durante el desarrollo del proyecto. En dicha incidencia, y usando la plantilla que se ha elaborado, se han indicado los principales aspectos en los que influirá el cambio. A modo de resumen, y sin mucha repeteción, queremos realizar un cambio en el dashboard del profesor. Ya que la gestión de incidencias se hace a través de GitHub, un navegador cualquiera será la única herramienta que se necesitará para este paso.
+**Paso 1**: Se ha creado la incidencia ID033, siguiendo el nombrado que se ha ido adoptando durante el desarrollo del proyecto. En dicha incidencia, y usando la plantilla que se ha elaborado, se han indicado los principales aspectos en los que influirá el cambio. A modo de resumen, y sin mucha repeteción, queremos realizar un cambio en el dashboard del profesor. Ya que la gestión de incidencias se hace a través de GitHub, un navegador cualquiera será la única herramienta que se necesitará para este paso.
 
-Paso 2: El siguiente paso que se tiene que realizar es crear una rama dedicada para la implementación de este cambio. Siguiendo la metodología GitFlow, la rama se ha creado a partir de la develop y por distinción se ha nombrado _cambio-M3_. Ahora lo que necesitaremos es un entorno de programación adaptado para trabajar con Laravel. En nuestro caso, a lo largo del desarrollo del proyecto hemos utilizado Visual Studio Code ya que incluye muchas extensiones cómodas dependiendo de tus necesidades personales.
+**Paso 2**: El siguiente paso que se tiene que realizar es crear una rama dedicada para la implementación de este cambio. Siguiendo la metodología GitFlow, la rama se ha creado a partir de la develop y por distinción se ha nombrado _cambio-M3_. Ahora lo que necesitaremos es un entorno de programación adaptado para trabajar con Laravel. En nuestro caso, a lo largo del desarrollo del proyecto hemos utilizado Visual Studio Code ya que incluye muchas extensiones cómodas dependiendo de tus necesidades personales.
 
 La creación de la rama en sí se puede hacer de nuevo a través del navegador y accediendo al repositorio en cuestión, o por el contrario, también se puede utilizar una consola en la que introducir el comando `git branch <nombre_de_la_rama>` habiéndote situado en la rama develop con el comando `git checkout develop`.
 
-Paso 3: Realizar el cambio en sí, la implementación de esa información nueva. Se tendrán que implementar las consultas a la base de datos correspondientes como métodos de la clase MeetingPlanning. Por otro lado, se tendrá que actualizar la vista home.blade.php en la que se disponen los contenidos del dashboard. Al realizar el cambio por completo tendremos que mover los cambios locales al repositorio remoto. Los comandos que se tienen que aplicar son los siguientes:
+**Paso 3**: Realizar el cambio en sí, la implementación de esa información nueva. Se tendrán que implementar las consultas a la base de datos correspondientes como métodos de la clase MeetingPlanning. Por otro lado, se tendrá que actualizar la vista home.blade.php en la que se disponen los contenidos del dashboard. Al realizar el cambio por completo tendremos que mover los cambios locales al repositorio remoto. Los comandos que se tienen que aplicar son los siguientes:
 
 `git add --all`
 
@@ -681,9 +693,9 @@ Paso 3: Realizar el cambio en sí, la implementación de esa información nueva.
 
 `git push origin cambio-M3`
 
-Paso 4: Una vez movidos los cambios de local a remoto, tendremos que juntarlos a la rama develop y después a la master para poder hacer el despliegue. Una vez hecho el merge desde la página de GitHub en el navegador, se activará una nueva construcción con GitHub Actions. En dicha construcción no nos tendremos que involucrar puesto que los procesos están automatizados. Como se ha mencionado en la sección de Gestión de la Construcción e Integración Continua, GitHub Actions nos permite saber si nuestro commit ha afectado de alguna forma al proyecto. Si obtenemos el check verde podremos pasar al siguiente paso. En caso contrario, tendremos que revisar qué ha ido mal y adoptar las medidas necesarias.
+**Paso 4**: Una vez movidos los cambios de local a remoto, tendremos que juntarlos a la rama develop y después a la master para poder hacer el despliegue. Una vez hecho el merge desde la página de GitHub en el navegador, se activará una nueva construcción con GitHub Actions. En dicha construcción no nos tendremos que involucrar puesto que los procesos están automatizados. Como se ha mencionado en la sección de Gestión de la Construcción e Integración Continua, GitHub Actions nos permite saber si nuestro commit ha afectado de alguna forma al proyecto. Si obtenemos el check verde podremos pasar al siguiente paso. En caso contrario, tendremos que revisar qué ha ido mal y adoptar las medidas necesarias.
 
-Paso 5: Una vez integrado el cambio en la rama master, tendremos que dirigirnos al portal de despliegue que utilizamos, [Evidentia Deploy](https://deploy.evidentia.cloud/). Ahí, si no está guardada nuestra url del repositorio desde el cual queremos hacer el despliegue, deberemos indicarla. Al guardarla procederemos a iniciar el despliegue y la plataforma tomará la responsabilidad. Al finalizar deberemos poder visualizar el cambio realizado en la misma dirección, [Evidentia Desplegado](http://ironman.evidentia.cloud/).
+**Paso 5**: Una vez integrado el cambio en la rama master, tendremos que dirigirnos al portal de despliegue que utilizamos, [Evidentia Deploy](https://deploy.evidentia.cloud/). Ahí, si no está guardada nuestra url del repositorio desde el cual queremos hacer el despliegue, deberemos indicarla. Al guardarla procederemos a iniciar el despliegue y la plataforma tomará la responsabilidad. Al finalizar deberemos poder visualizar el cambio realizado en la misma dirección, [Evidentia Desplegado](http://ironman.evidentia.cloud/).
 
 Con ello, terminará de forma exitosa todo el proceso del cambio.
 
