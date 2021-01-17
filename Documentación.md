@@ -470,7 +470,8 @@ Respecto a la configuración de GitHub Actions, en primer lugar nuestro proyecto
 + Configuración del archivo YALM con las especificaciones necesarias para el proyecto como pueden ser:
   + Versión de SQL
   + Conexión con la base de datos
-    + Definición de credenciales
+
+#### Definición de credenciales
 ```
 services:
       mysql:
@@ -484,7 +485,7 @@ services:
           - 33306:3306
         options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=3
 ```
-    + Definición de pasos necesarios para la construcción y configuración de la conexión
+#### Definición de pasos necesarios para la construcción y configuración de la conexión
 ```
 
     steps:
@@ -498,7 +499,7 @@ services:
           fetch-depth: 1
 
 ```
-    + Definición de la configuración necesaria para la construcción de la máquina virtual para el testing
+#### Definición de la configuración necesaria para la construcción de la máquina virtual para el testing
 ```
       - name: Install composer dependencies
         run: |
@@ -547,8 +548,6 @@ Para la correcta integración de GitHub Actions en nuestro proyecto, es necesari
         "maatwebsite/excel": "^3.1"
     }
 ```
-#### ci.yalm
-
 
 ## Gestión de Liberaciones, Despliegue y Entregas
 
