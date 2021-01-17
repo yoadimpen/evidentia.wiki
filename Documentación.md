@@ -34,7 +34,7 @@ En la siguiente tabla se indican los resultados obtenidos para cada uno de los a
 |[González García, José Carlos](https://github.com/josgongar12)     |59|11|291|7|6|El incremento ha consistido en añadir estadísticas relacionadas con las evidencias de los alumnos en el dashboard del profesor.|
 |[Jiménez Ponce, Tomás Alberto](https://github.com/TomasJP95)       |X|15|310|5|6|El incremento ha sido la adición de dos paneles informativos sobre las reuniones y subcomités para el profesor en su propio dashboard.|
 |[Rodríguez Osorio, Marcos](https://github.com/marrodoso)           |X|14|403|6|6|El incremento funcional ha consistido en añadir la posibilidad de realizar valoraciones sobre un comité|
-|[Sanabria Alonso de Caso, Ignacio](https://github.com/ignsanalo)   |X|8|481|5|5|Crear y gestionar una lista de incidencias que le puedan surgir al usuario durante la realización de las jornadas|
+|[Sanabria Alonso de Caso, Ignacio](https://github.com/ignsanalo)   |X|8|481|5|5|Crear y gestionar una lista de incidencias que le puedan surgir al usuario durante la realización de las jornadas.|
 |**TOTAL**|   |   |   |   |   |
 
 Para el desempeño de los miembros del equipo se adjuntan las siguientes evidencias:
@@ -359,12 +359,11 @@ Por último, para cada vez que queramos arrancar la máquina debemos ejecutar el
 
 Para finalizar este apartado nos queda por añadir que todo el equipo de trabajo decidió usar por unanimidad Visual Studio Code para editar el código necesario, en concreto la versión 1.51.1.
 
-TODO
 ## Gestión de Incidencias (Ignacio)
 
 ### Introducción
 
-Para nuestro proyecto de Innosoft hemos seguido un proceso de gestión de incidencias que está recogido en el apartado de ‘**issues**’ de nuestro repositorio de Evidentia. Ahí, se puede observar un conjunto de incidencias que pueden estar abiertas o cerradas. Si una incidencia está **abierta** significa que la incidencia está pendiente de resolver y si, por el contrario, está **cerrada**, significa que ya está resuelta. A una incidencia resuelta se le añade un comentario de solución que, en el siguiente apartado, explicaremos con más detalle. 
+Para nuestro proyecto de Innosoft hemos seguido un proceso de gestión de incidencias que está recogido en el apartado de ‘**issues**’ de nuestro repositorio de Evidentia. Ahí, se puede observar un conjunto de incidencias que pueden estar abiertas o cerradas. Si una incidencia está **abierta** significa que la incidencia está pendiente de resolver y si, por el contrario, está **cerrada**, significa que ya está resuelta. A una incidencia resuelta se le añade el pull request que le corresponda y un comentario de solución que, en el siguiente apartado, explicaremos con más detalle. 
 
 ### Plantilla
 
@@ -375,6 +374,7 @@ Con el objetivo de seguir un mismo patrón, para la creación de las incidencias
 * **Fecha**: La fecha indica la fecha en la que se ha identificado la incidencia.
 * **Asignación**: La asignación indica qué miembro/s han realizado la incidencia.
 * **Etiqueta**: La etiqueta se corresponde con el tipo de incidencia. Éstas pueden ser: enhancement, invalid, documentation, bug y ui. Siguiendo el ejemplo anterior, para una mejora, utilizaremos enhancement. En el apartado de _etiquetas_ lo veremos con detalle.
+* **Pull request**: El pull request debe estar relacionado con su incidencia correspondiente.
 * **Solución**: La solución indica el cómo hemos afrontado esa incidencia, qué hemos cambiado…
 
 ### Prioridades
@@ -383,6 +383,7 @@ Establecer un nivel de prioridad es esencial a la hora de conocer la gravedad de
 1. **Baja**: La prioridad baja se corresponde con pequeños detalles por pulir en la interfaz de usuario. En su mayoría subjetivos.
 2. **Media**: La prioridad media se identifican con mejoras, aspectos que impiden una buena navegación y/o no informan de forma correcta al usuario, pero no afectan a la funcionalidad del sistema.
 3. **Alta**: La prioridad alta indica un mal funcionamiento del sistema.
+4. **Crítica**: La prioridad crítica significa que el sistema no puede funcionar.
 
 ### Etiquetas
 
@@ -391,7 +392,8 @@ Las etiquetas también son importantes porque nos sirven para detectar el tipo d
 2. **Documentation**: La etiqueta documentation, como su nombre propio indica, está relacionado con la documentación (ya sean mejoras o documentación añadida). El nivel de prioridad suele ser baja o media.
 3. **Enhancement**: La etiqueta enhancement se identifica con mejoras, ya sea de nuevas entidades o solicitudes. El nivel de prioridad es media.
 4. **Bug**: La etiqueta bug indica que algo no está funcionando bien. El nivel de prioridad es alta.
-5. **Ui**: La etiqueta ui está relacionada con la interfaz de usuario. El nivel de prioridad puede ser cualquiera de los tres.
+5. **Help wanted**: La etiqueta help wanted indica que la atención a esta incidencia es necesaria. El nivel de prioridad puede ser alta o crítica.
+6. **Ui**: La etiqueta ui está relacionada con la interfaz de usuario. El nivel de prioridad puede ser cualquiera de los tres.
 
 ## Gestión del Código Fuente (Yoana)
 
