@@ -89,7 +89,7 @@
     * Agenda/Contactos
     * Exportar evidencias en PDF o similar
 
-## Acta Reunión 05-11-2020 10:30h - 14:45h
+## Acta Reunión 05-11-2020 10:30h - 11:45h
 
 * Asistentes:
   * [Dimitrova Penkova, Yoana](https://github.com/yoadimpen)
