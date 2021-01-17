@@ -61,11 +61,18 @@ Nuestro equipo de trabajo no ha llevado a cabo la integración con otros equipos
 ## Descripción del Sistema
 
 En este apartado explicará el sistema desarrollado desde un punto de vista funcional y arquitectónico. Innosoft-Guadalete cuenta un proyecto desarrollado en PHP. Este proyecto consiste en mejorar la aplicación denominada Evidentia. 
+
 Evidentia es un sistema de gestión automática de evidencias de trabajos de alumnos y alumnas. Fue originalmente pensado para las Jornadas InnoSoft Days organizadas en el ámbito de la asignatura Evolución y Gestión de la Configuración.
+
 En primer lugar, cabe decir que Evidentia, se comunica mediante llamadas HTTP y se ha desarrollado mediante un framework llamado Laravel. Laravel es un framework de código abierto para desarrollar aplicaciones y servicios web con PHP 5 y PHP 7. Su filosofía es desarrollar código PHP de forma elegante y simple, evitando el "código espagueti".
 Para la realización de funcionalidades en Evidentia, es necesaria la creación de modelos, esto conlleva también a realizar migraciones y seeders, enrutado, controladores y vistas.
-Por ejemplo veamos la creación de la entidad Note. En primer lugar se deberá de crear el modelo siguiendo el siguiente comando en la consola, dentro de Laravel.
-Php artisan make:model Note
+
+Por ejemplo veamos la creación de la entidad Note.
+
+En primer lugar se deberá de crear el modelo siguiendo el siguiente comando en la consola, dentro de Laravel.
+
+`php artisan make:model Note`
+
 Esto creará el modelo Note, acto seguido se deberá de completar el modelo.
 
 ```
@@ -82,7 +89,6 @@ class Note extends Model
 }
 ```
 
-
 Se debe tener en cuenta si un modelo tiene relación con un User, si es así, se deberá de reflejar en el modelo User.
 
 ```
@@ -95,8 +101,11 @@ class User extends Authenticatable
 ```
 
 Una vez hecho esto, se deberá de migrar el modelo a la base de datos mediante el siguiente comando.
-Php artisan make:migration CreateNotesTable --create=notes --path database/migrations/develop
+
+`php artisan make:migration CreateNotesTable --create=notes --path database/migrations/develop`
+
 Esto nos creará una tabla la cual tendrá los atributos que le impongamos.
+
 ```
 class CreateNotesTable extends Migration
 {
@@ -129,7 +138,8 @@ class CreateNotesTable extends Migration
 }
 ```
 
-El siguiente paso es crear el seeder, un seeder contiene un metodo por defecto, run. Este método se llama cuando se ejcuta el db:seed, comando Artisan. Dentro del método run, se puede insertar datos en la base de datos como se desee. En nuestro caso el seeder para la instancia de desarrollo se encuentra en database/seeds/DevelopSeed.php, y el ejemplo para Note es el siguiente:
+El siguiente paso es crear el seeder. Un seeder contiene un metodo por defecto, run. Este método se llama cuando se ejcuta el `db:seed`, comando Artisan. Dentro del método run, se puede insertar datos en la base de datos como se desee. En nuestro caso el seeder para la instancia de desarrollo se encuentra en _database/seeds/DevelopSeed.php_, y el ejemplo para Note es el siguiente:
+
 ```
         DB::table('notes')->insert([
             'user_id' => 1,
@@ -142,9 +152,12 @@ El siguiente paso es crear el seeder, un seeder contiene un metodo por defecto, 
 ```
 
 Hay que tener en cuenta que cada vez que se haga una modificación en las migraciones y los seeders hay que ejecutar el siguiente comando:
-Php artisan evidentia:reloadinstances
+
+`php artisan evidentia:reloadinstance`
+
 Este comando borra por completo las instancias y vuelve a ejecutar todas las migraciones de la carpeta Develop. 
-Una vez realizado esto, debemos de realizar el enrutamiento, para realizar las peticiones PHP. Los enrutamientos se encuentran en routes/web.php. Aquí las rutas de Notes.
+Una vez realizado esto, debemos de realizar el enrutamiento, para realizar las peticiones PHP. Los enrutamientos se encuentran en _routes/web.php_. Aquí las rutas de Notes.
+
 ```
 // Listar las notas
     Route::get('note/list', 'NoteController@list')->name('note.list');
@@ -158,9 +171,12 @@ Una vez realizado esto, debemos de realizar el enrutamiento, para realizar las p
     Route::post('note/remove', 'NoteController@remove')->name('note.remove');
 ```
 
-Como se puede observar, se pueden crear rutas para el listado, creación, edición y eliminación de cualquier modelo. 
+Como se puede observar, se pueden crear rutas para el listado, creación, edición y eliminación de cualquier modelo.
+
 Se puede ver que existen dos rutas para crear, editar y solamente una para eliminar, esto se debe a que cuando se ingresa en el formulario se hace una petición Get y cuando se crea o se edita se hace una petición Post.
+
 Cabe destacar que existe el método middleweare en las rutas, este método está en medio de la petición HTTP y cuando llega una petición, según la condición, la deja pasar o no. Aquí vemos un ejemplo de una ruta con middleweare:
+
 ```
 // Solo visibles para profesores y presidentes
     Route::middleware(['checkroles:LECTURE|PRESIDENT'])->group(function () {
@@ -172,16 +188,22 @@ Cabe destacar que existe el método middleweare en las rutas, este método está
 ```
 
 En este caso lo que hace es comprobar si se ha iniciado sesión como profesor o presiente, y si es así, le deja pasar.
-Este proceso de enrutado está en la parte del backend, en el frontend hay que implementar los componentes de Laravel que son los elementos del menú. Estos componentes se encuentran en resources/views/components/
-Veamos un ejemplo de un componente en el menú de alumno denominado menustudent, que se encuentra en resources/views/components/menus/menustudent
+
+Este proceso de enrutado está en la parte del backend, en el frontend hay que implementar los componentes de Laravel que son los elementos del menú. Estos componentes se encuentran en _resources/views/components/_.
+
+Veamos un ejemplo de un componente en el menú de alumno denominado _menustudent_, el cual se encuentra en _resources/views/components/menus/menustudent_:
+
 ```
 <x-li route="note.create" icon='far fa-sticky-note' name="Crear nota"/>
 <x-li route="note.list" icon='fas fa-sticky-note' name="Mis notas"/>
 ```
 
 Ahora nos vamos a centrar en la creación del controlador. Un controlador se puede crear con el siguiente comando:
-Php artisan: make:controller NoteController
-El controlador se creará en app/Http/Controllers
+
+`php artisan: make:controller NoteController`
+
+El controlador se creará en _app/Http/Controllers_.
+
 En el controlador se crearán las funciones necesarias para las vistas, que veremos más adelante. Por ejemplo veamos la función listar de notas:
 ```
 // Listar las notas
@@ -255,7 +277,7 @@ La función editar una nota:
     }
 ```
 
-Y por último la función borrar una nota:
+Y por último, la función borrar una nota:
 
 ```
     // Borrar una nota
@@ -271,16 +293,20 @@ Y por último la función borrar una nota:
     }
 ```
 
-Una vez visto los controladores veamos las vistas. Las vistas se guardan en resources/views, y se desarrollan en HTML. En nuestro caso, creamos dos archivos llamado list.blade.php y createandedit.blade.php. 
-En list.blade.php se muestran todos los datos del modelo que nos haga falta extraer de la base de datos para mostrar por pantalla.
-En createandedit.blade.php se crea en pantalla las peticiones que hayamos creado en los controladores, ya sea editar, crear o eliminar. 
+Una vez vistos los controladores veamos las vistas. Las vistas se guardan en _resources/views_, y se desarrollan en HTML. En nuestro caso, creamos dos archivos llamado _list.blade.php_ y _createandedit.blade.php_.
 
-Una vez creada esta funcionalidad pasamos a explicar su funcionamiento.
+En _list.blade.php_ se muestran todos los datos del modelo que nos haga falta extraer de la base de datos para mostrar por pantalla.
+
+En _createandedit.blade.php_ se crea en pantalla las peticiones que hayamos creado en los controladores, ya sea editar, crear o eliminar. 
+
+Una vez creada esta funcionalidad pasamos a explicar su funcionamiento:
+
 -	Primero iniciaremos sesión como Alumno, una vez dentro, podemos visualizar en el menú de la izquierda la opción de crear nota. 
 -	Accedemos a él y rellenaremos los campos establecidos para la creación de la nota.
 -	Una vez creada, nos redireccionará a la vista de la lista de Notas, la cual nos dará la opción de editar o borrar la nota.
 
-Cambios en el proyecto.
+Cambios en el proyecto:
+
 -	Se ha implementado una nueva función en el dashboard del profesor que consiste en mostrar evidencias relacionadas con las estadísticas de los alumnos.
 -	Se ha mejorado la interfaz del dashboard de profesor, en la cual ahora se visualiza un panel que muestra todas las reuniones de cada comité, y otro panel que muestra todos los subcomités que se hayan creado.
 -	Se ha añadido una nueva funcionalidad que consiste en la gestión de planificaciones.
@@ -295,33 +321,40 @@ En este apartado se dará una visión general del proceso de desarrollo utilizad
 Posteriormente, se expondrá un ejemplo de una funcionalidad añadida al sistema y una explicación sobre cómo se abordaría todo el ciclo hasta tener el cambio en producción para tener también un caso práctico como guía.
 
 ## Visión general del proceso
-Primero, se debe realizar la instalación del entorno de desarrollo el cuál será explicado posteriormente en el apartado “Entorno de desarrollo”. Una vez realizado el paso anterior, cada uno de los integrantes del equipo de trabajo deberán de crear una rama a partir de la rama “develop” donde cada uno realizará sus propios incrementos. Al estar usando GitFlow como estilo de trabajo y la rama “master” como producción, se integrarán los cambios en la rama “develop”, anteriormente mencionada, para luego poder corregir posibles errores surgidos a raíz de la unión de todas las funcionalidades desarrolladas a lo largo del tiempo y, una vez que se hayan corregido los errores originados y que esté todo listo para poder presentar el proyecto, subir el proyecto a producción.
 
-Después de crear las ramas de trabajo, se descargará cada uno su rama en su equipo local con los comandos de Git mediante símbolo de sistema. Una vez traída la rama, se introducirá los comandos oportunos para comprobar si hay cambios en la rama “develop, que a partir de ahora la llamaremos preproducción, y, en el caso de que haya cambios, traerlos a la rama de trabajo local para poder evitar cualquier tipo de desactualización.
+Primero, se debe realizar la instalación del entorno de desarrollo el cuál será explicado posteriormente en el apartado “Entorno de desarrollo”. Una vez realizado el paso anterior, cada uno de los integrantes del equipo de trabajo deberán de crear una rama a partir de la rama _develop_ donde cada uno realizará sus propios incrementos. Al estar usando GitFlow como estilo de trabajo y la rama _master_ como producción, se integrarán los cambios en la rama _develop_, anteriormente mencionada, para luego poder corregir posibles errores surgidos a raíz de la unión de todas las funcionalidades desarrolladas a lo largo del tiempo y, una vez que se hayan corregido los errores originados y que esté todo listo para poder presentar el proyecto, subir el proyecto a producción.
+
+Después de crear las ramas de trabajo, se descargará cada uno su rama en su equipo local con los comandos de Git mediante símbolo de sistema. Una vez traída la rama, se introducirá los comandos oportunos para comprobar si hay cambios en la rama _develop_, que a partir de ahora la llamaremos preproducción, y, en el caso de que haya cambios, traerlos a la rama de trabajo local para poder evitar cualquier tipo de desactualización.
 
 Luego de haber realizado el proceso anterior, los desarrolladores ya estarían listos para comenzar a implementar sus tareas. En este proceso de desarrollo del código de las tareas, estas constarán del propio desarrollo de la funcionalidad, las pruebas oportunas e incidencias encontradas tanto en el código de la propia funcionalidad como en el código del sistema, y a su vez, se debe de ir realizando subidas de código de forma paulatina a GitHub mediante los comandos de Git oportunos. Este tipo de metodología de subida de código es debido a que se debe realizar una integración continua.
 
-Una vez subido el código, se debe realizar “merge” con la rama de preproducción para ir uniendo el trabajo de todos los integrantes, en esta acción se lanzará una herramienta de integración continua, de la cual hablaremos posteriormente, llamada “GitHub actions”. Al haberlo juntado todo, se comprobará que no exista ningún error. Después de realizar la comprobación y dejarlo todo listo para realizar el despliegue, se realizará otro “merge” con producción para realizar la acción de despliegue mencionada anteriormente. Para este despliegue se utilizará la herramienta “Evidentia cloud”, de la cual hablaremos después.
+Una vez subido el código, se debe realizar _merge_ con la rama de preproducción para ir uniendo el trabajo de todos los integrantes, en esta acción se lanzará una herramienta de integración continua, de la cual hablaremos posteriormente, llamada _GitHub Actions_. Al haberlo juntado todo, se comprobará que no exista ningún error. Después de realizar la comprobación y dejarlo todo listo para realizar el despliegue, se realizará otro _merge_ con producción para realizar la acción de despliegue mencionada anteriormente. Para este despliegue se utilizará la herramienta _Evidentia Cloud_, de la cual hablaremos después.
 
 ## Herramientas utilizadas
 
-Las herramientas utilizadas son “GitHub actions” y “Evidentia cloud”.
+Las herramientas utilizadas son _GitHub Actions_ y _Evidentia Cloud_.
 
-Para realizar la integración continua hemos usado “GitHub actions” como variante a “TravisCI” ya que venía integrado en el propio proyecto. Esta herramienta se lanza cuando se realiza un “merge” con otra rama. Cuando se lanza, la misma herramienta realiza varias acciones, entre las cuales están la instalación de las dependencias de los composer, prepara la aplicación o recorre lo tests. En el caso de que todas las acciones que lanza la herramienta terminen con éxito, saldrá un tick verde al lado de la información del “merge” que nos indica que vamos realizando integración continua. En el caso de que no terminase con éxito, aparecerá una cruz roja y debemos de comprobar que ha fallado y solucionarlo.
+Para realizar la integración continua hemos usado _GitHub Actions_ como variante a _TravisCI_ ya que venía integrado en el propio proyecto. Esta herramienta se lanza cuando se realiza un _merge_ con otra rama. Cuando se lanza, la misma herramienta realiza varias acciones, entre las cuales están la instalación de las dependencias de los composer, prepara la aplicación o recorre lo tests. En el caso de que todas las acciones que lanza la herramienta terminen con éxito, saldrá un tick verde al lado de la información del _merge_ que nos indica que vamos realizando integración continua. En el caso de que no terminase con éxito, aparecerá una cruz roja y debemos de comprobar que ha fallado y solucionarlo.
 
-Para llevar a cabo el despliegue hemos utilizado “Evidentia cloud”, que viene preparada en el propio proyecto, como variante a “Heroku” propuesta para el proyecto “decide“. Al tener ya todo preparado en la rama de producción y la release, se accederá a la url “deploy.evidentia.cloud” en la cual se tendrá que hacer login con unas credenciales proporcionadas previamente. Ya una vez con la sesión iniciado se tendrá que indicar el repositorio de GitHub que se quiere desplegar a partir de su link. Por último, se selecciona el botón “Desplegar el proyecto” y la propia herramienta comenzará a funcionar. Ya en el proceso de despliegue, la herramienta irá haciendo sus comprobaciones y, si todo ha ido correctamente, se nos indicará que todo ha funcionado correctamente y nuestro sistema quedará desplegado y listo para mostrar.
+Para llevar a cabo el despliegue hemos utilizado _Evidentia Cloud_, que viene preparada en el propio proyecto, como variante a _Heroku_ propuesta para el proyecto _decide_. Al tener ya todo preparado en la rama de producción y la release, se accederá a la url _deploy.evidentia.cloud_ en la cual se tendrá que hacer login con unas credenciales proporcionadas previamente.
+
+Ya una vez con la sesión iniciado se tendrá que indicar el repositorio de GitHub que se quiere desplegar a partir de su link. Por último, se selecciona el botón “Desplegar el proyecto” y la propia herramienta comenzará a funcionar. Ya en el proceso de despliegue, la herramienta irá haciendo sus comprobaciones y, si todo ha ido correctamente, se nos indicará que todo ha funcionado correctamente y nuestro sistema quedará desplegado y listo para mostrar.
 
 ## Ejemplo de funcionalidad 
 
-Vamos a tomar como funcionalidad la creación de una agenda. El integrante del grupo que realice la funcionalidad primero debe crear una rama a partir de “develop” en GitHub para poder trabajar en ella. Luego creará una rama en local con el mismo nombre y, con los comandos necesarios, la asociará a la rama creada previamente. Una vez asociada, debe comprobar si hay algún tipo de actualización en el repositorio y, en caso de que la haya, traérsela para poder trabajar con el proyecto actualizado.
+Vamos a tomar como funcionalidad la creación de una agenda. El integrante del grupo que realice la funcionalidad primero debe crear una rama a partir de _develop_ en GitHub para poder trabajar en ella. Luego creará una rama en local con el mismo nombre y, con los comandos necesarios, la asociará a la rama creada previamente. Una vez asociada, debe comprobar si hay algún tipo de actualización en el repositorio y, en caso de que la haya, traérsela para poder trabajar con el proyecto actualizado.
 
 A partir de este punto el proyecto está listo para ser desarrollado. El compañero comenzará a desarrollar las clases, las funciones, los controladores y las vistas necesarias para realizar su funcionalidad. Además, posteriormente, se desarrollará las incidencias y los tests pertinentes. Los test serán probados antes de ser subidos cerciorarse de que funcionen correctamente y no de fallo la herramienta de integración continua.
 
 Como se ha mencionado en los apartados anteriores, estos incrementos deberán ser subidos paulatinamente para ir favoreciendo la integración continua y que no haya demasiados conflictos.
 
-Cuando las tareas vayan siendo realizadas y subidas a la rama de trabajo, se debe de ir haciendo “merge” con la rama de preproducción para que se integren con las demás funcionalidades. En cada “merge”, la herramienta de integración continua se lanzará y realizará las acciones pertinentes. Si todas las acciones se realizan correctamente, la herramienta considerará que se está realizando bien la integración y mostrará un tick verde en la rama de preproducción. En el caso contrario, mostrará una cruz roja que indicará que algo ha fallado, como por ejemplo el lanzamiento de los tests, y se debe corregir.
+Cuando las tareas vayan siendo realizadas y subidas a la rama de trabajo, se debe de ir haciendo _merge_ con la rama de preproducción para que se integren con las demás funcionalidades. En cada _merge_, la herramienta de integración continua se lanzará y realizará las acciones pertinentes. Si todas las acciones se realizan correctamente, la herramienta considerará que se está realizando bien la integración y mostrará un tick verde en la rama de preproducción. En el caso contrario, mostrará una cruz roja que indicará que algo ha fallado, como por ejemplo el lanzamiento de los tests, y se debe corregir.
 
-En el momento en el que todas las tareas estén bien integradas en el entorno de proproducción y todo el sistema esté comprobado y sin errores, se subirá el proyecto a producción donde se considerará ya finalizado el desarrollo de tareas. Cuando el proyecto se encuentre en este estado, se realizará una realease previamente al despliegue y, a continuación, se iniciará el despliegue mediante la herramienta “Evidentia cloud” que seguirá el siguiente procedimiento, se accederá a la url “deploy.evidentia.cloud”, dondese tendrá  que hacer login con las credenciales que se nos ha proporcionado. A continuación, se indicaría el link del repositorio de GitHub que, en nuestro caso, sería “https://github.com/yoadimpen/evidentia.git” y, para finalizar, se seleccionaría el botón “Desplegar el proyecto”. Una vez finalizado, y si todo ha funcionado correctamente, se nos proporcionará un link con el cual podremos acceder a nuestro sistema ya desplegado.
+En el momento en el que todas las tareas estén bien integradas en el entorno de proproducción y todo el sistema esté comprobado y sin errores, se subirá el proyecto a producción donde se considerará ya finalizado el desarrollo de tareas.
+
+Cuando el proyecto se encuentre en este estado, se realizará una realease previamente al despliegue y, a continuación, se iniciará el despliegue mediante la herramienta _Evidentia Cloud_ que seguirá el siguiente procedimiento:
+
+Se accederá a la url _deploy.evidentia.cloud_, donde se tendrá  que hacer login con las credenciales que se nos ha proporcionado. A continuación, se indicaría el link del repositorio de GitHub que, en nuestro caso, sería “https://github.com/yoadimpen/evidentia.git” y, para finalizar, se seleccionaría el botón “Desplegar el proyecto”. Una vez finalizado, y si todo ha funcionado correctamente, se nos proporcionará un link con el cual podremos acceder a nuestro sistema ya desplegado.
 
 ## Entorno de Desarrollo
 
@@ -333,11 +366,11 @@ En nuestro caso, hemos optado por desarrollar un proyecto relacionado con las jo
 
 Para desplegar Evidentia en local en la máquina que queramos trabajar, es necesario descargar e instalar diferentes softwares previos a la instalación de Evidentia en sí. A continuación, se enumeran los softwares necesarios con una breve descripción de cómo instalarlos, ya que estos procesos de instalación no tienen dificultad alguna.
 
-- VirtualBox: En primer lugar, será necesaria la instalación de una máquina virtual para poder trabajar con Evidentia, la versión elegida ha sido la 6.1.16. Para la instalación de este software debemos ejecutar el archivo de instalación y seguir los pasos indicados en la misma. Enlace de descarga: https://www.virtualbox.org/wiki/Downloads
+- VirtualBox: En primer lugar, será necesaria la instalación de una máquina virtual para poder trabajar con Evidentia, la versión elegida ha sido la 6.1.16. Para la instalación de este software debemos ejecutar el archivo de instalación y seguir los pasos indicados en la misma. Enlace de descarga: [VirtualBox](https://www.virtualbox.org/wiki/Downloads)
 
-- Vagrant: En segundo lugar, necesitaremos instalar Vagrant, una herramienta para la creación y configuración de entornos de desarrollo virtualizados. La versión de Vagrant utilizada es la 2.2.10. Para su instalación solo es necesario ejecutar el archivo de instalación y seguir los pasos indicados. También debemos recalcar que será necesario reiniciar nuestras máquinas después de instalar Vagrant para completar el proceso de instalación. Enlace de descarga: https://www.vagrantup.com/downloads.html
+- Vagrant: En segundo lugar, necesitaremos instalar Vagrant, una herramienta para la creación y configuración de entornos de desarrollo virtualizados. La versión de Vagrant utilizada es la 2.2.10. Para su instalación solo es necesario ejecutar el archivo de instalación y seguir los pasos indicados. También debemos recalcar que será necesario reiniciar nuestras máquinas después de instalar Vagrant para completar el proceso de instalación. Enlace de descarga: [Vagrant](https://www.vagrantup.com/downloads.html)
 
-- Git: Por último, necesitaremos usar Git como software de control de versiones, en nuestro caso la versión 2.29.2. Para su instalación, al igual que con VirtualBox y Vagrant solo necesitaremos ejecutar el archivo de instalación y seguir los pasos que nos indiquen. Enlace de descarga: https://git-scm.com/download/win
+- Git: Por último, necesitaremos usar Git como software de control de versiones, en nuestro caso la versión 2.29.2. Para su instalación, al igual que con VirtualBox y Vagrant solo necesitaremos ejecutar el archivo de instalación y seguir los pasos que nos indiquen. Enlace de descarga: [Git](https://git-scm.com/download/win)
 
 ### Clonar el repositorio
 
@@ -353,15 +386,17 @@ Para clonar el repositorio usaremos el comando “git clone” seguido de la URL
 
 Los seis miembros del equipo de trabajo han usado el sistema operativo Windows para el desarrollo del proyecto, por tanto, se darán las indicaciones para instalar el software en este sistema operativo, aunque debemos indicar que Evidentia también puede instalarse en Mac y Linux. Se recomienda tener desactivado el Cortafuegos/Firewall, aunque en Windows no suele dar problemas. 
 
-El proceso de instalación de Evidentia no consta de muchos pasos, pero alguno de ellos puede conllevar un buen periodo de tiempo para su finalización como veremos a continuación, así que se recomienda tener paciencia para la instalación. Podríamos dividir este proceso de instalación en dos partes, la primera es la más tediosa de ella debido a su duración, pero en cuanto a dificultad no debe preocuparnos. Para llevar a cabo el primer paso de la instalación debemos entrar en la carpeta “evidentia”, la cual se encontrará en la carpeta en la que hayamos clonado nuestro repositorio, dentro de esta carpeta debemos localizar y clicar un archivo llamado install.bat (no confundir con el archivo install.sh). Una vez hagamos click se nos abrirá una ventana de comandos en la cual debemos elegir la opción número 3, virtualbox. Luego solo debemos esperar, aunque como indicamos anteriormente este es el paso más tedioso ya que puede tardar más de 30 minutos en finalizar.
+El proceso de instalación de Evidentia no consta de muchos pasos, pero alguno de ellos puede conllevar un buen periodo de tiempo para su finalización como veremos a continuación, así que se recomienda tener paciencia para la instalación.
 
-Una vez concluido el paso anterior debemos localizar el archivo host.bat en la misma carpeta “evidentia” del paso anterior. Una vez encontremos ese archivo deberemos ejecutarlo como administrador haciendo click con el botón derecho del ratón; esto sirve para habilitar un acceso más sencillo a través del navegador, ya que podremos visualizar Evidentia buscando en nuestro navegador “evidentia.test”, en caso contrario tendríamos que usar “192.168.10.10”, lo cual es más difícil de recordar.
+Podríamos dividir este proceso de instalación en dos partes, la primera es la más tediosa de ella debido a su duración, pero en cuanto a dificultad no debe preocuparnos. Para llevar a cabo el primer paso de la instalación debemos entrar en la carpeta _evidentia_, la cual se encontrará en la carpeta en la que hayamos clonado nuestro repositorio, dentro de esta carpeta debemos localizar y clicar un archivo llamado _install.bat_ (no confundir con el archivo _install.sh_). Una vez hagamos click se nos abrirá una ventana de comandos en la cual debemos elegir la opción número 3, virtualbox. Luego solo debemos esperar, aunque como indicamos anteriormente este es el paso más tedioso ya que puede tardar más de 30 minutos en finalizar.
+
+Una vez concluido el paso anterior debemos localizar el archivo _host.bat_ en la misma carpeta _evidentia_ del paso anterior. Una vez encontremos ese archivo deberemos ejecutarlo como administrador haciendo click con el botón derecho del ratón; esto sirve para habilitar un acceso más sencillo a través del navegador, ya que podremos visualizar Evidentia buscando en nuestro navegador _evidentia.test_, en caso contrario tendríamos que usar '192.168.10.10', lo cual es más difícil de recordar.
 
 Si se ha encontrado algún problema con la instalación puede visitar está página de ayuda: https://github.com/drorganvidez/evidentia/wiki/6.-Problemas-durante-la-instalaci%C3%B3n
 
 ### Comprobación
 
-Una vez en “evidentia.test” podremos iniciar sesión con algunos usuarios creados por defecto como los siguientes: 
+Una vez en _evidentia.test_ podremos iniciar sesión con algunos usuarios creados por defecto como los siguientes: 
 
 ```
 ESTUDIANTE
@@ -373,7 +408,7 @@ Usuario: profesor1
 Pass: profesor1
 ```
 
-Por último, para cada vez que queramos arrancar la máquina debemos ejecutar el comando “vagrant up” desde la carpeta “homestead” dentro de “evidentia”; y para parar la máquina “vagrant halt” de forma análoga a lo anterior.
+Por último, para cada vez que queramos arrancar la máquina debemos ejecutar el comando `vagrant up` desde la carpeta _homestead_ dentro de _evidentia_. Y para parar la máquina `vagrant halt` de forma análoga a lo anterior.
 
 ### Editor de código fuente
 
@@ -383,7 +418,7 @@ Para finalizar este apartado nos queda por añadir que todo el equipo de trabajo
 
 ### Introducción
 
-Para nuestro proyecto de Innosoft hemos seguido un proceso de gestión de incidencias que está recogido en el apartado de ‘**issues**’ de nuestro repositorio de Evidentia (GitHub). Ahí, se puede observar un conjunto de incidencias que pueden estar abiertas o cerradas. Si una incidencia está **abierta** significa que la incidencia está pendiente de resolver y si, por el contrario, está **cerrada**, significa que ya está resuelta. A una incidencia resuelta se le añade el pull request que le corresponda y un comentario de solución que, en el apartado _plantilla_, explicaremos con más detalle. 
+Para nuestro proyecto de Innosoft hemos seguido un proceso de gestión de incidencias que está recogido en el apartado de _**Issues**_ de nuestro repositorio de Evidentia (GitHub). Ahí, se puede observar un conjunto de incidencias que pueden estar abiertas o cerradas. Si una incidencia está **abierta** significa que la incidencia está pendiente de resolver y si, por el contrario, está **cerrada**, significa que ya está resuelta. A una incidencia resuelta se le añade el pull request que le corresponda y un comentario de solución que, en el apartado _'Plantilla'_, explicaremos con más detalle. 
 
 ### Pasos a seguir
 
@@ -397,6 +432,7 @@ Los pasos para resolver una incidencia son:
 ### Plantilla
 
 Con el objetivo de seguir un mismo patrón, para la creación de las incidencias hemos realizado una plantilla **genérica**. Esto nos ayudará a tener una mayor limpieza en cada una de ellas. La plantilla que hemos utilizado se compone de un/a:
+
 * **Título**: El título contiene el siguiente formato ‘IDXXX:’ y seguido del nombre de la incidencia, donde ‘XXX’ es el número de la incidencia. Por ejemplo, ‘ID016: Las notas no tienen fecha’.
 * **Resumen**: El resumen indica la descripción de la incidencia. Si seguimos con el ejemplo anterior, sería: ‘Es importante que las notas tengan una fecha. Al usuario, en un futuro, puede que le haga falta saber cuándo las anotó’.
 * **Prioridad**: La prioridad se identifica con el nivel de gravedad de la incidencia. Existen tres tipos de prioridad: baja, media y alta. Para este ejemplo, como es una mejora, el nivel de prioridad es medio. El por qué, lo explicaremos en el apartado de _prioridades_.
@@ -408,7 +444,8 @@ Con el objetivo de seguir un mismo patrón, para la creación de las incidencias
 
 ### Prioridades
 
-Establecer un nivel de prioridad es esencial a la hora de conocer la gravedad de una incidencia. Pueden ser de tres tipos: 
+Establecer un nivel de prioridad es esencial a la hora de conocer la gravedad de una incidencia. Pueden ser de tres tipos:
+
 1. **Baja**: La prioridad baja se corresponde con pequeños detalles por pulir en la interfaz de usuario. En su mayoría subjetivos.
 2. **Media**: La prioridad media se identifican con mejoras, aspectos que impiden una buena navegación y/o no informan de forma correcta al usuario, pero no afectan a la funcionalidad del sistema.
 3. **Alta**: La prioridad alta indica un mal funcionamiento del sistema.
@@ -416,7 +453,8 @@ Establecer un nivel de prioridad es esencial a la hora de conocer la gravedad de
 
 ### Etiquetas
 
-Las etiquetas también son importantes porque nos sirven para detectar el tipo de incidencia. Están clasificadas en cinco tipos:
+Las etiquetas también son importantes porque nos sirven para detectar el tipo de incidencia. Están clasificadas en seistipos:
+
 1. **Invalid**: La etiqueta invalid se corresponde con aspectos que no parecen correctos. El nivel de prioridad suele ser baja o media.
 2. **Documentation**: La etiqueta documentation, como su nombre propio indica, está relacionado con la documentación (ya sean mejoras o documentación añadida). El nivel de prioridad suele ser baja o media.
 3. **Enhancement**: La etiqueta enhancement se identifica con mejoras, ya sea de nuevas entidades o solicitudes. El nivel de prioridad es media.
@@ -427,6 +465,7 @@ Las etiquetas también son importantes porque nos sirven para detectar el tipo d
 ### Análisis
 
 Con respecto a las incidencias, en nuestro equipo de trabajo hemos aprendido que:
+
 * El cambio es **inevitable**, pero siempre es mejor el remedio que la enfermedad.
 * Para resolver una incidencia hace falta una **estrategia**.
 * Si una incidencia no se **gestiona** bien puede haber muchos problemas. Por ello, hemos establecido una plantilla acorde a éstas.
@@ -440,19 +479,23 @@ Esta sección tratará de detallar de qué forma se gestiona el código fuente d
 
 Se utilizará el presente repositorio como copia general, la cuál estará disponible tanto para el equipo de desarrollo como para toda persona ajena (solo modo consulta en este caso). Dicho repositorio surgió a partir de un fork del siguiente: [https://github.com/EGCETSII/evidentia](https://github.com/EGCETSII/evidentia)
 
-A partir de esta copia general, cada miembro del equipo se creará una copia local, la llamada rama, en la que deberá implementar los incrementos funcionales que le corresponden siguiendo siempre las pautas que se indican en las próximas subsecciones. Una vez implementado dicho incremento, unirá los cambios a la copia general de forma que estén disponibles para todos los demás integrantes del equipo. De esta manera se tendrán que realizar todos y cada uno de los incrementos funcionales planificados para el proyecto, así como aquellas ocasiones en los que se deberá arreglar cierta parte del proyecto en caso de haber conflictos internos.
+A partir de esta copia general, cada miembro del equipo se creará una copia local, la llamada rama, en la que deberá implementará los incrementos funcionales que le corresponden siguiendo siempre las pautas que se indican en las próximas subsecciones.
+
+Una vez implementado dicho incremento, unirá los cambios a la copia general con los comandos de git correspondientes de forma que estén disponibles para todos los demás integrantes del equipo. De esta manera se tendrán que realizar todos y cada uno de los incrementos funcionales planificados para el proyecto, así como aquellas ocasiones en los que se deberá arreglar cierta parte del proyecto en caso de haber conflictos internos.
 
 ### Estrategia de gestión de ramas
 
-La estrategia de gestión de ramas es una decisión muy importante al abordar un proyecto de software ya que definirá el proceso que tendrá que seguir un incremento funcional o cualquier cambio dentro del repositorio. En nuestro caso y teniendo en cuenta la experiencia que ha tenido el equipo con esta metodología el último año, hemos decidido usar GitFlow. A pesar de que sea un metodología rígida o poco flexible, se ajusta a las necesidades que tenemos en el proyecto.
+La estrategia de gestión de ramas es una decisión muy importante al abordar un proyecto de software ya que definirá el proceso que tendrá que seguir un incremento funcional o cualquier cambio dentro del repositorio. En nuestro caso y teniendo en cuenta la experiencia que ha tenido el equipo con esta metodología el último año, hemos decidido usar _GitFlow_. A pesar de que sea un metodología rígida o poco flexible, se ajusta a las necesidades que tenemos en el proyecto.
 
-A modo de resumen y sin gran extensión, constará de dos ramas principales, master y develop. 'master' será aquella rama reservada para versiones acabadas del proyecto, como por ejemplo la que se desplegará al final del proyecto. Por otro lado, 'develop' es la rama dedicada al desarrollo de los distintos incrementos funcionales que se incluirán durante el desarrollo. También habrá ramas secundarias como hotfix para aquellas ocasiones en las cuales deberemos reparar o ajustar cierta parte del proyecto.
+A modo de resumen y sin gran extensión, constará de dos ramas principales, _master_ y _develop_. La rama _master_ será aquella rama reservada para versiones acabadas del proyecto, como por ejemplo la que se desplegará al final del proyecto. Como se ha ido llamando en la presente documentación, la rama de producción.
 
-Como se comentaba, GitFlow puede parecer inflexible ya que a lo largo de un proyecto de desarrollo software puede suceder de todo pero se ha intentado encontrarle hueco a cada situación mediante esta metodología.
+Por otro lado, _develop_ es la rama dedicada al desarrollo de los distintos incrementos funcionales que se incluirán durante el desarrollo. También habrá ramas secundarias como _hotfix_ para aquellas ocasiones en las cuales deberemos reparar o ajustar cierta parte del proyecto.
+
+Como se comentaba, _GitFlow_ puede parecer inflexible ya que a lo largo de un proyecto de desarrollo software puede suceder de todo pero se ha intentado encontrarle hueco a cada situación mediante esta metodología.
 
 ### Código de la aplicación
 
-El propio código de la aplicación como se ha comentado en otras secciones es Laravel que se puede entender como un lenguaje PHP refinado, con una capa por encima. A lo largo del proyecto seguiremos la estructura de archivos ya establecida por el desarrollador de Evidentia, [David Romero Organvídez](https://github.com/drorganvidez).
+El propio código de la aplicación, como se ha comentado en otras secciones, es Laravel que se puede entender como un lenguaje PHP refinado, con una capa por encima. A lo largo del proyecto seguiremos la estructura de archivos ya establecida por el desarrollador de Evidentia, [David Romero Organvídez](https://github.com/drorganvidez).
 
 Para consultar información de Laravel se recurrirá a páginas como por ejemplo la oficial que contiene toda la documentación disponible:
 [Laravel v7.x](https://laravel.com/docs/7.x/)
@@ -461,7 +504,7 @@ Se debe hacer especial mención a las versiones utilizadas. Laravel, al ser un f
 
 ### Commits
 
-Otro aspecto de gran importancia en el desarrollo de un proyecto software es la política de nombrado en los commits. Todos hemos intentado empezar con iniciativa pero acabamos haciendo un commit con el mensaje "a ver si funcionaaaaa", por ejemplo. Para que no se llegue hasta ese tipo de situaciones, es recomendable establecer una política desde el principio. La nuestra es muy simple. El mensaje de cualquier commit dentro de este repositorio debe tener las siguientes características:
+Otro aspecto de gran importancia en el desarrollo de un proyecto software es la política de nombrado en los commits. Todos hemos intentado empezar con iniciativa pero acabamos haciendo un commit con el mensaje 'a ver si funcionaaaaa', por ejemplo. Para que no se llegue hasta ese tipo de situaciones, es recomendable establecer una política desde el principio. La nuestra es muy simple. El mensaje de cualquier commit dentro de este repositorio debe tener las siguientes características:
 
 * Tiene que ser descriptivo. Es decir, si has implementado una funcionalidad de autenticación de un tipo de usuario en particular, el mensaje "feat: implementada la autenticación de la presidenta" es mejor que "autenticación hecha", por ejemplo.
 * No debe tener faltas de ortografía. Parecerá algo obvio pero importante de mencionar ya que de lo contrario demostrará una falta de profesionalidad.
@@ -480,7 +523,7 @@ Por último, como parte de la gestión de código queremos incluir un ejemplo de
 
 **Paso 4:** Al tener la funcionalidad implementada al 100%, el desarrollador deberá hacer un último commit indicando que el incremento ha sido realizado y está listo para juntar de nuevo con la rama develop mediante un merge. Antes de ello deberá trasladar los cambios locales al repositorio general bajo la misma rama.
 
-**Paso 5:** Si todo ha ido bien hasta ahora lo único que falta sería hacer el propio merge a develop para que la funcionalidad esté disponible para todo aquel que cree una rama de desarrollo de funcionalidad nueva.
+**Paso 5:** Si todo ha ido bien hasta ahora lo único que falta sería hacer el propio _merge_ a _develop_ para que la funcionalidad esté disponible para todo aquel que cree una rama de desarrollo de funcionalidad nueva.
 
 Como última observación, el desarrollador deberá haber incluido las pruebas nuevas hechas a partir del incremento funcional.
 
@@ -490,23 +533,28 @@ Este procedimiento se debe seguir para cualquier cambio que se requiera dentro d
 
 Aunque esta parte se desarrollará con más detalle en una sección próxima, hemos visto oportuno mencionar cierta parte aquí.
 
-La razón de ello es que el proyecto de Evidentia incluía un archivo de configuración para utilizar la herramienta de integración continua GitHub Actions pero en dicho archivo había una incompatibilidad de versiones en algunos paquetes que necesitaba Evidentia para funcionar. Decidimos documentar todo este proceso como una incidencia más, en concreto la ID006, pero hemos de indicar que se ha seguido la misma estrategia de ramificación. Como ya se ha comentado, se puede encontrar más información sobre este percance en la próxima sección de 'Gestión de Liberaciones, Despliegue y Entregas'.
+La razón de ello es que el proyecto de Evidentia incluía un archivo de configuración para utilizar la herramienta de integración continua _GitHub Actions_ pero en dicho archivo había una incompatibilidad de versiones en algunos paquetes que necesitaba Evidentia para funcionar. Decidimos documentar todo este proceso como una incidencia más, en concreto la _ID006_, pero hemos de indicar que se ha seguido la misma estrategia de ramificación. Como ya se ha comentado, se puede encontrar más información sobre este percance en la próxima sección de 'Gestión de Liberaciones, Despliegue y Entregas'.
 
 ## Gestión de la Construcción e Integración Continua
 
-Con respecto a la gestión de la construcción, el desarrollo del proyecto se organiza mediante la metodología “Git Flow” en el repositorio único ya determinado (link).
-Para comenzar, todos los cambios que el equipo de desarrollo pretenda realizar al proyecto deberán ser realizados en una rama del repositorio bajo la siguiente denominación “feature -Cambio”. En esta nomenclatura, “feature” nos diferencia que lo que se está aportando es una funcionalidad nueva a integrar, mientras que la parte de “Cambio” es una referencia corta que mantiene cierta relación con la característica a implementar.
-En el momento que las características se implementan y son probadas positivamente por los test realizados localmente y la plataforma GitHub Actions, se introducen los cambios en la rama “develop” realizando un pull request.
+Con respecto a la gestión de la construcción, el desarrollo del proyecto se organiza mediante la metodología _GitFlow_ en el repositorio único ya determinado.
+
+Para comenzar, todos los cambios que el equipo de desarrollo pretenda realizar al proyecto deberán ser realizados en una rama del repositorio bajo la siguiente denominación _'feature-Cambio'_. En esta nomenclatura, _'feature'_ nos diferencia que lo que se está aportando es una funcionalidad nueva a integrar, mientras que la parte de _'Cambio'_ es una referencia corta que mantiene cierta relación con la característica a implementar.
+
+En el momento que las características se implementan y son probadas positivamente por los test realizados localmente y la plataforma _GitHub Actions_, se introducen los cambios en la rama _develop_ realizando un _pull request_.
 ![Ejemplo de Ramas](https://user-images.githubusercontent.com/37580921/104848836-d5f11100-58e6-11eb-9589-e2fcbd9d08cd.png)
 
-Respecto a la integración continua, haremos uso de la herramienta GitHub Actions.
-GitHub Actions es una herramienta especialmente dedicada a preservar la integración continua de un repositorio GitHub. Actions ofrece líneas de trabajo que puede ejecutar el código del repositorio y ejecutar automáticamente los test que se integren en este. Es posible configurar Actions para que se ejecute cuando se produzca un evento de GitHub o periódicamente. Principalmente, nos permite conocer si nuestros commits provocan fallos en el proyecto, hacer más rápido y cortos los pull request comprobando si la rama es aceptada, certificando así que el código que pretendemos introducir en la rama es estable.
+Respecto a la integración continua, haremos uso de la herramienta _GitHub Actions_.
+_GitHub Actions_ es una herramienta especialmente dedicada a preservar la integración continua de un repositorio GitHub. Actions ofrece líneas de trabajo que puede ejecutar el código del repositorio y ejecutar automáticamente los test que se integren en este.
 
-Respecto a la configuración de GitHub Actions, en primer lugar nuestro proyecto ya estaba configurado por el desarrollador original, específicamente los siguientes apartados:
-+ Creación de un archivo YALM en el directorio “workflows”
+Es posible configurar Actions para que se ejecute cuando se produzca un evento de GitHub o periódicamente. Principalmente, nos permite conocer si nuestros commits provocan fallos en el proyecto, hacer más rápido y cortos los pull request comprobando si la rama es aceptada, certificando así que el código que pretendemos introducir en la rama es estable.
+
+Respecto a la configuración de _GitHub Actions_, en primer lugar nuestro proyecto ya estaba configurado por el desarrollador original, específicamente los siguientes apartados:
+
++ Creación de un archivo YALM en el directorio _workflows_.
 + Configuración del archivo YALM con las especificaciones necesarias para el proyecto como pueden ser:
-  + Versión de SQL
-  + Conexión con la base de datos
+  + Versión de SQL.
+  + Conexión con la base de datos.
 
 #### Definición de credenciales
 ```
@@ -555,11 +603,11 @@ services:
         run: vendor/bin/phpunit tests/
 ```
 
-Aún así, a la hora de usarlo en nuestro proyecto, GitHub Actions parecía no estar bien configurado ya que a la hora de realizar los pull request devolvía errores en el procesado de la rama. Tras comentar dicha problemática con el desarrollador principal ([David Romero Organvídez](https://github.com/drorganvidez)) nos explicó el porqué de estos errores.
+Aún así, a la hora de usarlo en nuestro proyecto, GitHub Actions parecía no estar bien configurado ya que a la hora de realizar los pull request devolvía errores en el procesado de la rama. Tras comentar dicha problemática con el desarrollador principal [David Romero Organvídez](https://github.com/drorganvidez), nos explicó el porqué de estos errores.
 
 ![Errores Actions](https://user-images.githubusercontent.com/37580921/104848911-4730c400-58e7-11eb-90d5-cb05c0e11640.png)
 
-Para la correcta integración de GitHub Actions en nuestro proyecto, es necesario que se elimine el archivo composer.lock que recibimos por defecto, además de actualizar la configuración del archivo YALM anteriormente mencionado “ci.yml” y la versión php en el archivo “composer.json” para que se pueda soportar la versión 8.0.0. Concretamente, es necesario añadir al archivo YALM el apartado “composer update” en los pasos de construcción de la máquina virtual.
+Para la correcta integración de GitHub Actions en nuestro proyecto, es necesario que se elimine el archivo composer.lock que recibimos por defecto, además de actualizar la configuración del archivo YALM anteriormente mencionado _'ci.yml'_ y la versión php en el archivo _'composer.json'_ para que se pueda soportar la versión 8.0.0. Concretamente, es necesario añadir al archivo YALM el apartado `composer update` en los pasos de construcción de la máquina virtual.
 
 #### Composer.json
 ```
@@ -607,17 +655,19 @@ Tras obtener la cuenta pudimos acceder al panel de despliegue que se muestra en 
 
 ![Panel de despliegue](https://user-images.githubusercontent.com/56016797/104847194-e7361f80-58de-11eb-9bb2-ced2fbc089b5.png)
 
-En dicho panel se nos ofrece la posibilidad de indicar la dirección url de nuestro repositorio, desde el cual queremos desplegar la rama master. Es la única pizca configuración que se requiere. Al introducir la dirección y guardar se puede desplegar mediante el botón 'Desplegar el proyecto'.
+En dicho panel se nos ofrece la posibilidad de indicar la dirección url de nuestro repositorio, desde el cual queremos desplegar la rama _master_. Es la única pizca configuración que se requiere. Al introducir la dirección y guardar se puede desplegar mediante el botón 'Desplegar el proyecto'.
 
 Como se comentó en el vídeo y se puede visualizar en la siguiente captura, podemos observar los distintos pasos por los que pasa nuestro código hasta ser desplegado:
 
 ![Pasos del despliegue](https://user-images.githubusercontent.com/56016797/104847422-2d3fb300-58e0-11eb-8265-2e1cb6d0a52d.png)
 
-Los pasos son bastante parecidos a los que se realizan en la herramienta GitHub Actions. Podemos ver que se clona el repositorio, se instalan las librerías y dependencias necesarias para que nuestro proyecto pueda funcionar, se configuran algunas variables de entorno, se crea y rellena la propia base de datos con todas las tablas indicadas en la carpeta 'database/migrations/instances' del repositorio y finalmente, se despliega el proyecto.
+Los pasos son bastante parecidos a los que se realizan en la herramienta _GitHub Actions_. Podemos ver que se clona el repositorio, se instalan las librerías y dependencias necesarias para que nuestro proyecto pueda funcionar, se configuran algunas variables de entorno, se crea y rellena la propia base de datos con todas las tablas indicadas en la carpeta _'database/migrations/instances'_ del repositorio y finalmente, se despliega el proyecto.
 
-A la hora de desplegar tuvimos varios percances que fueron subsanados en cuestión de horas. Al principio recibíamos un mensaje de confirmación en el panel de despliegue comentando que la aplicación se había desplegado de forma correcta. Pero, al intentar acceder nos dimos cuenta que era una versión de Evidentia anterior a la que nosotros habíamos trabajado. Decidimos contactar con el desarrollador ya que resolver dicho problema estaba fuera de nuestro alcance. Nos comentó que efectivamente, a la hora de desplegar, la plataforma de estaba actuando de forma correcta.
+A la hora de desplegar tuvimos varios percances que fueron subsanados en cuestión de horas. Al principio recibíamos un mensaje de confirmación en el panel de despliegue comentando que la aplicación se había desplegado de forma correcta. Pero, al intentar acceder nos dimos cuenta que era una versión de Evidentia anterior a la que nosotros habíamos trabajado. Decidimos contactar con el desarrollador principal ya que resolver dicho problema estaba fuera de nuestro alcance. Nos comentó que efectivamente, a la hora de desplegar, la plataforma no estaba actuando de forma correcta.
 
-Tras subsanar dicho error (gestionado de forma externa al equipo de trabajo innosoft-guadalete), tuvimos que iniciar la gestión de una incidencia nueva. Constaba de que al desplegar la aplicación, la plataforma estaba creando una instancia nueva, para lo cual solamente utilizaba las tablas de la carpeta mencionada anteriormente, 'database/migrations/instances'. Ya que nosotros, por recomendación de David Romero, habíamos guardado los cambios únicamente en la carpeta 'database/migrations/develop', las nuevas tablas no estaban siendo generadas a la hora de desplegar. Al solucionarlo, siguiendo la metodología GitFlow anteriormente explicada, pudimos desplegar directamente desde la plataforma de forma exitosa. Actualmente, nuestro proyecto puede ser visto en la siguiente dirección: [Evidentia innosoft-guadalete](http://ironman.evidentia.cloud/)
+Tras subsanar dicho error (gestionado de forma externa al equipo de trabajo innosoft-guadalete), tuvimos que iniciar la gestión de una incidencia nueva. Constaba de que al desplegar la aplicación, la plataforma estaba creando una instancia nueva, para lo cual solamente utilizaba las tablas de la carpeta mencionada anteriormente, _'database/migrations/instances'_. Ya que nosotros, por recomendación de David Romero, habíamos guardado los cambios únicamente en la carpeta _'database/migrations/develop'_, las nuevas tablas no estaban siendo generadas a la hora de desplegar. Al solucionarlo, siguiendo la metodología _GitFlow_ anteriormente explicada, pudimos desplegar directamente desde la plataforma de forma exitosa.
+
+Actualmente, nuestro proyecto puede ser visto en la siguiente dirección: [Evidentia innosoft-guadalete](http://ironman.evidentia.cloud/)
 
 Si se requiere utilizar un usuario concreto, los siguientes están disponibles:
 
@@ -659,13 +709,13 @@ Para las entregas hemos seguido los procedimientos indicados en la [wiki de la a
 
 En cuanto a la documentación, como ya se ha comentado estará disponible únicamente en este repositorio y contiene todos los apartados necesarios que se nos han indicado. En nuestro caso, estaremos entregando la documentación en el milestone M3, tal como se indica al principio de nuestra wiki.
 
-Por otro lado, el código que se vaya generando mediante la metodología GitFlow fluirá hacia la rama develop y después a la master. Tras completar las tareas se ha formulado una release nueva siguiendo la política de versionado vX.Y.Z-etiqueta_descriptiva en la que cada número indica un cambio de dimensión distinta:
+Por otro lado, el código que se vaya generando mediante la metodología _GitFlow_ fluirá hacia la rama _develop_ y después a la _master_. Tras completar las tareas se ha formulado una release nueva siguiendo la política de versionado _vX.Y.Z-etiqueta_descriptiva_ en la que cada número indica un cambio de dimensión distinta:
 
 * X: una edición nueva de la aplicación con grandes incrementos sustanciales.
 * Y: una funcionalidad nueva añadida en la aplicación.
 * Z: arreglos de bugs, cambios sustanciales,...
 
-En nuestro caso, decidimos lanzar la versión 1.1.1-innosoft-guadalete en la cual se indica que se han añadido funcionalidades nuevas y se ha solucionado la incidencia del despliegue.
+En nuestro caso, decidimos lanzar la versión _1.1.1-innosoft-guadalete_ en la cual se indica que se han añadido funcionalidades nuevas y se ha solucionado la incidencia del despliegue.
 
 ## Ejercicio de Propuesta de Cambio
 
@@ -681,11 +731,11 @@ Para ello, se han seguido los siguientes pasos:
 
 **Paso 1**: Se ha creado la incidencia ID033, siguiendo el nombrado que se ha ido adoptando durante el desarrollo del proyecto. En dicha incidencia, y usando la plantilla que se ha elaborado, se han indicado los principales aspectos en los que influirá el cambio. A modo de resumen, y sin mucha repeteción, queremos realizar un cambio en el dashboard del profesor. Ya que la gestión de incidencias se hace a través de GitHub, un navegador cualquiera será la única herramienta que se necesitará para este paso.
 
-**Paso 2**: El siguiente paso que se tiene que realizar es crear una rama dedicada para la implementación de este cambio. Siguiendo la metodología GitFlow, la rama se ha creado a partir de la develop y por distinción se ha nombrado _cambio-M3_. Ahora lo que necesitaremos es un entorno de programación adaptado para trabajar con Laravel. En nuestro caso, a lo largo del desarrollo del proyecto hemos utilizado Visual Studio Code ya que incluye muchas extensiones cómodas dependiendo de tus necesidades personales.
+**Paso 2**: El siguiente paso que se tiene que realizar es crear una rama dedicada para la implementación de este cambio. Siguiendo la metodología _GitFlow_, la rama se ha creado a partir de la _develop_ y por distinción se ha nombrado _cambio-M3_. Ahora lo que necesitaremos es un entorno de programación adaptado para trabajar con Laravel. En nuestro caso, a lo largo del desarrollo del proyecto hemos utilizado _Visual Studio Code_ ya que incluye muchas extensiones cómodas dependiendo de tus necesidades personales.
 
-La creación de la rama en sí se puede hacer de nuevo a través del navegador y accediendo al repositorio en cuestión, o por el contrario, también se puede utilizar una consola en la que introducir el comando `git branch <nombre_de_la_rama>` habiéndote situado en la rama develop con el comando `git checkout develop`.
+La creación de la rama en sí se puede hacer de nuevo a través del navegador y accediendo al repositorio en cuestión, o por el contrario, también se puede utilizar una consola en la que introducir el comando `git branch <nombre_de_la_rama>` habiéndote situado en la rama _develop_ con el comando `git checkout develop`.
 
-**Paso 3**: Realizar el cambio en sí, la implementación de esa información nueva. Se tendrán que implementar las consultas a la base de datos correspondientes como métodos de la clase MeetingPlanning. Por otro lado, se tendrá que actualizar la vista home.blade.php en la que se disponen los contenidos del dashboard. Al realizar el cambio por completo tendremos que mover los cambios locales al repositorio remoto. Los comandos que se tienen que aplicar son los siguientes:
+**Paso 3**: Realizar el cambio en sí, la implementación de esa información nueva. Se tendrán que implementar las consultas a la base de datos correspondientes como métodos de la clase _MeetingPlanning_. Por otro lado, se tendrá que actualizar la vista _home.blade.php_ en la que se disponen los contenidos del dashboard. Al realizar el cambio por completo tendremos que mover los cambios locales al repositorio remoto. Los comandos que se tienen que aplicar son los siguientes:
 
 `git add --all`
 
@@ -693,9 +743,9 @@ La creación de la rama en sí se puede hacer de nuevo a través del navegador y
 
 `git push origin cambio-M3`
 
-**Paso 4**: Una vez movidos los cambios de local a remoto, tendremos que juntarlos a la rama develop y después a la master para poder hacer el despliegue. Una vez hecho el merge desde la página de GitHub en el navegador, se activará una nueva construcción con GitHub Actions. En dicha construcción no nos tendremos que involucrar puesto que los procesos están automatizados. Como se ha mencionado en la sección de Gestión de la Construcción e Integración Continua, GitHub Actions nos permite saber si nuestro commit ha afectado de alguna forma al proyecto. Si obtenemos el check verde podremos pasar al siguiente paso. En caso contrario, tendremos que revisar qué ha ido mal y adoptar las medidas necesarias.
+**Paso 4**: Una vez movidos los cambios de local a remoto, tendremos que juntarlos a la rama develop y después a la master para poder hacer el despliegue. Una vez hecho el merge desde la página de GitHub en el navegador, se activará una nueva construcción con GitHub Actions. En dicha construcción no nos tendremos que involucrar puesto que los procesos están automatizados. Como se ha mencionado en la sección de _'Gestión de la Construcción e Integración Continua'_, GitHub Actions nos permite saber si nuestro commit ha afectado de alguna forma al proyecto. Si obtenemos el check verde podremos pasar al siguiente paso. En caso contrario, tendremos que revisar qué ha ido mal y adoptar las medidas necesarias.
 
-**Paso 5**: Una vez integrado el cambio en la rama master, tendremos que dirigirnos al portal de despliegue que utilizamos, [Evidentia Deploy](https://deploy.evidentia.cloud/). Ahí, si no está guardada nuestra url del repositorio desde el cual queremos hacer el despliegue, deberemos indicarla. Al guardarla procederemos a iniciar el despliegue y la plataforma tomará la responsabilidad. Al finalizar deberemos poder visualizar el cambio realizado en la misma dirección, [Evidentia Desplegado](http://ironman.evidentia.cloud/).
+**Paso 5**: Una vez integrado el cambio en la rama _master_, tendremos que dirigirnos al portal de despliegue que utilizamos, [Evidentia Deploy](https://deploy.evidentia.cloud/). Ahí, si no está guardada nuestra url del repositorio desde el cual queremos hacer el despliegue, deberemos indicarla. Al guardarla procederemos a iniciar el despliegue y la plataforma tomará la responsabilidad. Al finalizar deberemos poder visualizar el cambio realizado en la misma dirección, [Evidentia Desplegado](http://ironman.evidentia.cloud/).
 
 Con ello, terminará de forma exitosa todo el proceso del cambio.
 
@@ -707,9 +757,9 @@ Por ejemplo, hemos trabajado con un framework completamente nuevo para nosotros,
 
 Por otro lado, varios miembros del grupo no nos conocíamos previamente. Sin embargo, hemos podido integrarnos bien y conociendo las destrezas de cada uno hemos podido organizarnos de la mejor forma posible.
 
-Por último, en cuanto a la parte teórica de la asignatura, se nos han impartido conocimientos en los que no se había profundizado tanto en cursos pasados. Como por ejemplo el tema de las licencias ha sido bastante interesante de cara a lanzar un proyecto al mundo y que la comunidad lo use.
+Por último, en cuanto a la parte teórica de la asignatura, se nos han impartido conocimientos en los que no se había profundizado tanto en cursos anteriores. Como por ejemplo, el tema de las licencias ha sido bastante interesante de cara a lanzar un proyecto al mundo y que la comunidad lo use.
 
-Sin duda, esta asignatura ha sido una oportunidad para ampliar nuestros conocimiento en áreas múltiples.
+Sin duda, esta asignatura ha sido una oportunidad para ampliar nuestros conocimientos en áreas múltiples.
 
 ## Conclusiones y Trabajo Futuro
 
@@ -721,9 +771,13 @@ Por otra parte, nos quedamos con la incertidumbre de cómo hubiese sido colabora
 
 En cuanto a los conflictos, cabe señalar que no se ha producido ninguno entre los miembros del equipo de trabajo, aún así, teníamos un ‘plan de resolución de conflictos’, pero no hemos tenido que recurrir a él; esto sumado al conocimiento que teníamos de GitHub, ha facilitado, de gran forma, nuestra organización.
 
-Además, en las reuniones ha habido buena comunicación, iniciativa, respeto y ganas de aprender por parte de todo el equipo. Implicación general en las tareas, en las que siempre se ha mostrado interés en estar al día con las últimas modificaciones del proyecto. Nos gustaría recalcar la puntualidad a la hora de asistir a las reuniones establecidas por el equipo de proyecto. Aunque ha habido alguna ausencia por causas justificadas, todos los miembros han asistido a las reuniones realizadas. Por último, añadir el compromiso e interés común en mejorar el proyecto; los integrantes del equipo han dedicado su tiempo y esfuerzo a la hora de identificar las incidencias del proyecto y ayudar a sus compañeros cuando la situación lo requería.
+Además, en las reuniones ha habido buena comunicación, iniciativa, respeto y ganas de aprender por parte de todo el equipo. Implicación general en las tareas, en las que siempre se ha mostrado interés en estar al día con las últimas modificaciones del proyecto. Nos gustaría recalcar la puntualidad a la hora de asistir a las reuniones establecidas por el equipo de proyecto. Aunque ha habido alguna ausencia por causas justificadas, todos los miembros han asistido a las reuniones realizadas.
 
-Con respecto al trabajo futuro, las mejoras que proponemos ha realizar para otros grupos en posteriores cursos serían las siguientes:
+Por último, añadir el compromiso e interés común en mejorar el proyecto; los integrantes del equipo han dedicado su tiempo y esfuerzo a la hora de identificar las incidencias del proyecto y ayudar a sus compañeros cuando la situación lo requería.
+
+Con respecto al trabajo futuro, las mejoras que proponemos aa realizar para otros grupos en posteriores cursos serían las siguientes:
 * **Cerrar la subida de evidencias de forma instantánea**: Sería de ayuda que un profesor pudiese cerrar el periodo en el que los estudiantes suben sus evidencias sin tener en cuenta su fecha límite; siempre que esta acción esté debidamente justificada.
 * **Exportar evidencias en PDF**: Evidentia permite exportar las evidencias de los alumnos en formato Excel, podría añadirse la funcionalidad de exportar esas evidencias en otros formatos como PDF o incluso Word, para que el usuario elija su opción más oportuna.
 * **Implementación de un sistema de notificaciones:** Otra funcionalidad interesante, la cual no está implementada en Evidentia, sería un sistema de notificaciones que informe al alumno si la evidencia realizada es correcta o ha sido rechazada.
+
+Aunque un poco extensa, esperamos que la documentación añadida a este proyecto haya sido informativa y cómoda de leer.
