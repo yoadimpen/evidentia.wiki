@@ -42,7 +42,7 @@ Para el desempeño de los miembros del equipo se adjuntan las siguientes evidenc
 
 * Dimitrova Penkova, Yoana: [Informe personal de Toggl](https://hdvirtual.us.es/discovirt/index.php/s/bDozSEw3oHfJCXM)
 * Fernández Fernández, Adrián: [Informe personal de Toggl](https://uses0-my.sharepoint.com/:b:/g/personal/adrferfer1_alum_us_es/EZ2MjUQiY2hPpOh25I5PBIMBWrolR898GR0DOIzACqFDWw?e=K2Cshq)
-* González García, José Carlos: 
+* González García, José Carlos: [Informe personal de Toggl](https://hdvirtual.us.es/discovirt/index.php/s/6TFDpagrpaxjAMa)
 * Jiménez Ponce, Tomás Alberto: [Informe personal de Toggl](https://hdvirtual.us.es/discovirt/index.php/s/9oxbdnwbSyFpLJj)
 * Rodríguez Osorio, Marcos: [Informe personal de Toggl](https://hdvirtual.us.es/discovirt/index.php/s/38sfA6wwTQ6SoFX#pdfviewer)
 * Sanabria Alonso de Caso, Ignacio: [Informe personal de Toggl](https://hdvirtual.us.es/discovirt/index.php/s/kyoi8BdRTBsG7ax)
