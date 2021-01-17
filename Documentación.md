@@ -34,7 +34,7 @@ En la siguiente tabla se indican los resultados obtenidos para cada uno de los a
 |[González García, José Carlos](https://github.com/josgongar12)     |59|11|291|7|6|El incremento ha consistido en añadir estadísticas relacionadas con las evidencias de los alumnos en el dashboard del profesor.|
 |[Jiménez Ponce, Tomás Alberto](https://github.com/TomasJP95)       |51|15|310|5|6|El incremento ha sido la adición de dos paneles informativos sobre las reuniones y subcomités para el profesor en su propio dashboard.|
 |[Rodríguez Osorio, Marcos](https://github.com/marrodoso)           |X|14|403|6|6|El incremento funcional ha consistido en añadir la posibilidad de realizar valoraciones sobre un comité|
-|[Sanabria Alonso de Caso, Ignacio](https://github.com/ignsanalo)   |48|8|481|5|5|Crear y gestionar una lista de incidencias que le puedan surgir al usuario durante la realización de las jornadas.|
+|[Sanabria Alonso de Caso, Ignacio](https://github.com/ignsanalo)   |51|8|481|5|5|Crear y gestionar una lista de incidencias que le puedan surgir al usuario durante la realización de las jornadas.|
 |**TOTAL**|   |   |2857|33|36|
 
 Para el desempeño de los miembros del equipo se adjuntan las siguientes evidencias:
@@ -44,7 +44,7 @@ Para el desempeño de los miembros del equipo se adjuntan las siguientes evidenc
 * González García, José Carlos: 
 * Jiménez Ponce, Tomás Alberto: [Informe personal de Toggl](https://hdvirtual.us.es/discovirt/index.php/s/9oxbdnwbSyFpLJj)
 * Rodríguez Osorio, Marcos: 
-* Sanabria Alonso de Caso, Ignacio: [Informe personal de Toggl](https://hdvirtual.us.es/discovirt/index.php/s/WiHQri4C8QSTP6f)
+* Sanabria Alonso de Caso, Ignacio: [Informe personal de Toggl](https://hdvirtual.us.es/discovirt/index.php/s/kyoi8BdRTBsG7ax)
 
 A continuación se añaden evidencias de los commits e issues realizados:
 
@@ -375,11 +375,11 @@ Para nuestro proyecto de Innosoft hemos seguido un proceso de gestión de incide
 ### Pasos a seguir
 
 Los pasos para resolver una incidencia son:
-1. Detectar la incidencia: Para realizar el primer paso, no sólo basta con detectarla, hay que entender qué es lo que está sucediendo.
-2. Informar de la incidencia: Cuando ya hemos entendido la incidencia, procedemos a informar al equipo de trabajo (de forma detallada). Este es el momento en el que se puede aprobar, o no, la incidencia. 
-3. Escribir la incidencia: Una vez que la incidencia ha sido aprobada, el autor deberá escribirla en el apartado ‘issues’. Las incidencias no podemos escribirlas de cualquier manera, sino que usaremos una plantilla que explicaremos con más detalle en el siguiente apartado.
-4. Arreglar la incidencia: En este paso procederemos a solucionar la incidencia en nuestro entorno de trabajo.
-5. Aprender de la incidencia: Por último, debemos aprender de la incidencia resuelta para que no vuelva a suceder.
+1. **Detectar** la incidencia: Para realizar el primer paso, no sólo basta con detectarla, hay que entender qué es lo que está sucediendo.
+2. **Informar** de la incidencia: Cuando ya hemos entendido la incidencia, procedemos a informar al equipo de trabajo (de forma detallada). Este es el momento en el que se puede aprobar, o no, la incidencia. 
+3. **Escribir** la incidencia: Una vez que la incidencia ha sido aprobada, el autor deberá escribirla en el apartado ‘issues’. Las incidencias no podemos escribirlas de cualquier manera, sino que usaremos una plantilla que explicaremos con más detalle en el siguiente apartado.
+4. **Arreglar** la incidencia: En este paso procederemos a solucionar la incidencia en nuestro entorno de trabajo.
+5. **Aprender** de la incidencia: Por último, debemos aprender de la incidencia resuelta para que no vuelva a suceder.
 
 ### Plantilla
 
@@ -414,10 +414,10 @@ Las etiquetas también son importantes porque nos sirven para detectar el tipo d
 ### Análisis
 
 Con respecto a las incidencias, en nuestro equipo de trabajo hemos aprendido que:
-* El cambio es inevitable, pero siempre es mejor el remedio que la enfermedad.
-* Para resolver una incidencia hace falta una estrategia.
-* Si una incidencia no se gestiona bien puede haber muchos problemas. Por ello, hemos establecido una plantilla acorde a éstas.
-* Informar de un error/incidencia es imprescindible para un buen mantenimiento del proyecto.
+* El cambio es **inevitable**, pero siempre es mejor el remedio que la enfermedad.
+* Para resolver una incidencia hace falta una **estrategia**.
+* Si una incidencia no se **gestiona** bien puede haber muchos problemas. Por ello, hemos establecido una plantilla acorde a éstas.
+* **Informar** de un error/incidencia es imprescindible para un buen mantenimiento del proyecto.
 
 ## Gestión del Código Fuente (Yoana)
 
