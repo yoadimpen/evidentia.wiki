@@ -479,7 +479,84 @@ Para la correcta integración de GitHub Actions en nuestro proyecto, es necesari
 
 ## Gestión de Liberaciones, Despliegue y Entregas
 
-TODO dehpue de come
+### Liberaciones y licencia
+
+Las liberaciones de nuestro proyecto se gestionan mediante la misma metodología GitFlow en la cual indicamos que cada funcionalidad nueva lleva su propia rama dedicada y se van juntando en la develop. Una vez se hayan hecho todas las implementaciones, se reúne todo el código en la rama master y se prepara una release nueva. Tal como se explica en la sección Entregas de este mismo apartado, la versión actual de la aplicación es 1.1.1-innosoft-guadalete.
+
+En cuanto a la licencia, el proyecto base del cual hicimos fork tenía una licencia [GNU General Public License v3.0](https://github.com/EGCETSII/evidentia/blob/master/LICENSE), la cual permite su distribución y uso propio, así como la realización de modificaciones al proyecto. Al conservar el código base, hemos optado por continuar utilizando la misma licencia de uso en nuestro repositorio, [GNU General Public License v3.0](https://github.com/yoadimpen/evidentia/blob/master/LICENSE).
+
+### Despliegues
+
+Para el despliegue hemos optado por la alternativa más simple. Evidentia de por sí nos permite desplegar la aplicación con las mejoras incluidas a través de un portal muy intuitivo. En concreto, [Evidentia Deploy](https://deploy.evidentia.cloud/login)
+
+En dicho portal se necesita una cuenta propia para poder realizar el despliegue. Para obtenerla, se puede completar un formulario disponible en la plataforma pero en nuestro caso no cogimos ese camino ya que a la hora de obtener la cuenta, dicho formulario no estaba disponible y tuvimos que contactar con el desarrollador. Nos creó una cuenta personalmente él con los siguientes datos:
+
+* Cuenta de despliegue: evidentia_ironman
+* Contraseña: _Contactar con el equipo de trabajo innosoft-guadalete en caso de que se requiera._
+
+Tras obtener la cuenta pudimos acceder al panel de despliegue que se muestra en la siguiente imagen:
+
+![Panel de despliegue](https://user-images.githubusercontent.com/56016797/104847194-e7361f80-58de-11eb-9bb2-ced2fbc089b5.png)
+
+En dicho panel se nos ofrece la posibilidad de indicar la dirección url de nuestro repositorio, desde el cual queremos desplegar la rama master. Es la única pizca configuración que se requiere. Al introducir la dirección y guardar se puede desplegar mediante el botón 'Desplegar el proyecto'.
+
+Como se comentó en el vídeo y se puede visualizar en la siguiente captura, podemos observar los distintos pasos por los que pasa nuestro código hasta ser desplegado:
+
+![Pasos del despliegue](https://user-images.githubusercontent.com/56016797/104847422-2d3fb300-58e0-11eb-8265-2e1cb6d0a52d.png)
+
+Los pasos son bastante parecidos a los que se realizan en la herramienta GitHub Actions. Podemos ver que se clona el repositorio, se instalan las librerías y dependencias necesarias para que nuestro proyecto pueda funcionar, se configuran algunas variables de entorno, se crea y rellena la propia base de datos con todas las tablas indicadas en la carpeta 'database/migrations/instances' del repositorio y finalmente, se despliega el proyecto.
+
+A la hora de desplegar tuvimos varios percances que fueron subsanados en cuestión de horas. Al principio recibíamos un mensaje de confirmación en el panel de despliegue comentando que la aplicación se había desplegado de forma correcta. Pero, al intentar acceder nos dimos cuenta que era una versión de Evidentia anterior a la que nosotros habíamos trabajado. Decidimos contactar con el desarrollador ya que resolver dicho problema estaba fuera de nuestro alcance. Nos comentó que efectivamente, a la hora de desplegar, la plataforma de estaba actuando de forma correcta.
+
+Tras subsanar dicho error (gestionado de forma externa al equipo de trabajo innosoft-guadalete), tuvimos que iniciar la gestión de una incidencia nueva. Constaba de que al desplegar la aplicación, la plataforma estaba creando una instancia nueva, para lo cual solamente utilizaba las tablas de la carpeta mencionada anteriormente, 'database/migrations/instances'. Ya que nosotros, por recomendación de David Romero, habíamos guardado los cambios únicamente en la carpeta 'database/migrations/develop', las nuevas tablas no estaban siendo generadas a la hora de desplegar. Al solucionarlo, siguiendo la metodología GitFlow anteriormente explicada, pudimos desplegar directamente desde la plataforma de forma exitosa. Actualmente, nuestro proyecto puede ser visto en la siguiente dirección: [Evidentia innosoft-guadalete](http://ironman.evidentia.cloud/)
+
+Si se requiere utilizar un usuario concreto, los siguientes están disponibles:
+
+```
+username: alumno1
+pass: alumno1
+
+username: alumno2
+pass: alumno2
+
+username: secretario1
+pass: secretario1
+
+username: secretario2
+pass: secretario2
+
+username: coordinador1
+pass: coordinador1
+
+username: coordinador2
+pass: coordinador2
+
+username: coordinadorregistro1
+pass: coordinadorregistro1
+
+username: coordinadorregistro2
+pass: coordinadorregistro2
+
+username: presidente1
+pass: presidente1
+
+username: presidente2
+pass: presidente2
+```
+
+### Entregas
+
+Para las entregas hemos seguido los procedimientos indicados en la [wiki de la asignatura](https://1984.lsi.us.es/wiki-egc/index.php/Proyecto_-_20/21). Conforme han ido pasanado las semanas, se han ido completando los distintos milestones indicados en la planificación de la asignatura. Para cada uno de ellos hemos tenido que enviar un formulario con algunos datos del proyecto entre los cuales se encontraba el enlace a este repositorio, que es nuestra principal fuente de trabajo. El repositorio se está utilizando tanto para almacenar código, como para almacenar la documentación necesaria en la que se puede ver reflejado el trabajo que hemos ido haciendo.
+
+En cuanto a la documentación, como ya se ha comentado estará disponible únicamente en este repositorio y contiene todos los apartados necesarios que se nos han indicado. En nuestro caso, estaremos entregando la documentación en el milestone M3, tal como se indica al principio de nuestra wiki.
+
+Por otro lado, el código que se vaya generando mediante la metodología GitFlow fluirá hacia la rama develop y después a la master. Tras completar las tareas se ha formulado una release nueva siguiendo la política de versionado vX.Y.Z-etiqueta_descriptiva en la que cada número indica un cambio de dimensión distinta:
+
+* X: una edición nueva de la aplicación con grandes incrementos sustanciales.
+* Y: una funcionalidad nueva añadida en la aplicación.
+* Z: arreglos de bugs, cambios sustanciales,...
+
+En nuestro caso, decidimos lanzar la versión 1.1.1-innosoft-guadalete en la cual se indica que se han añadido funcionalidades nuevas y se ha solucionado la incidencia del despliegue.
 
 ## Ejercicio de Propuesta de Cambio
 
