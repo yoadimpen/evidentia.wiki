@@ -35,7 +35,7 @@ En la siguiente tabla se indican los resultados obtenidos para cada uno de los a
 |[Jiménez Ponce, Tomás Alberto](https://github.com/TomasJP95)       |51|15|310|5|6|El incremento ha sido la adición de dos paneles informativos sobre las reuniones y subcomités para el profesor en su propio dashboard.|
 |[Rodríguez Osorio, Marcos](https://github.com/marrodoso)           |X|14|403|6|6|El incremento funcional ha consistido en añadir la posibilidad de realizar valoraciones sobre un comité|
 |[Sanabria Alonso de Caso, Ignacio](https://github.com/ignsanalo)   |48|8|481|5|5|Crear y gestionar una lista de incidencias que le puedan surgir al usuario durante la realización de las jornadas.|
-|**TOTAL**|   |   |   |33|36|
+|**TOTAL**|   |   |2857|33|36|
 
 Para el desempeño de los miembros del equipo se adjuntan las siguientes evidencias:
 
