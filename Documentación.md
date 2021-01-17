@@ -370,7 +370,7 @@ Para nuestro proyecto de Innosoft hemos seguido un proceso de gestión de incide
 Los pasos para resolver una incidencia son:
 1. Detectar la incidencia: Para realizar el primer paso, no sólo basta con detectarla, hay que entender qué es lo que está sucediendo.
 2. Informar de la incidencia: Cuando ya hemos entendido la incidencia, procedemos a informar al equipo de trabajo (de forma detallada). Este es el momento en el que se puede aprobar, o no, la incidencia. 
-3. Escribir la incidencia: Una vez que la incidencia ha sido aprobada, el autor deberá escribirla en el apartado ‘issues’. Las incidencias no podemos escribirlas de cualquier manera, sino que usaremos una plantilla que explicaremos con más detalle en el apartado _plantilla_.
+3. Escribir la incidencia: Una vez que la incidencia ha sido aprobada, el autor deberá escribirla en el apartado ‘issues’. Las incidencias no podemos escribirlas de cualquier manera, sino que usaremos una plantilla que explicaremos con más detalle en el siguiente apartado.
 4. Arreglar la incidencia: En este paso procederemos a solucionar la incidencia en nuestro entorno de trabajo.
 5. Aprender de la incidencia: Por último, debemos aprender de la incidencia resuelta para que no vuelva a suceder.
 
