@@ -3,12 +3,12 @@
 Esta página de la Wiki de GitHub incluye toda la documentación necesaria elaborada por el equipo de trabajo durante la realización de nuestro proyecto, en que hemos añadido varias implementaciones a la herramienta Evidentia usada para las jornadas InnoSoft.
 En los siguientes apartados se indica toda la información necesaria sobre nuestro proyecto, a continuación, os dejamos un pequeño índice con todos los contenidos para comodidad del lector:
 
-- [Descripción del sistema](https://github.com/yoadimpen/evidentia/wiki/Documentaci%C3%B3n/_edit#descripci%C3%B3n-del-sistema)
-- [Visión global del proceso de desarrollo](https://github.com/yoadimpen/evidentia/wiki/Documentaci%C3%B3n#visi%C3%B3n-global-del-proceso-de-desarrollo-tom%C3%A1s)
-- [Entorno de desarrollo](https://github.com/yoadimpen/evidentia/wiki/Documentaci%C3%B3n#entorno-de-desarrollo-jos%C3%A9-carlos)
-- [Gestión de incidencias](https://github.com/yoadimpen/evidentia/wiki/Documentaci%C3%B3n#gesti%C3%B3n-de-incidencias-ignacio)
-- [Gestión del código fuente](https://github.com/yoadimpen/evidentia/wiki/Documentaci%C3%B3n#gesti%C3%B3n-del-c%C3%B3digo-fuente-yoana)
-- [Gestión de la construcción e integración continua](https://github.com/yoadimpen/evidentia/wiki/Documentaci%C3%B3n#gesti%C3%B3n-de-la-construcci%C3%B3n-e-integraci%C3%B3n-continua-adri%C3%A1n)
+- [Descripción del sistema](https://github.com/yoadimpen/evidentia/wiki/Documentaci%C3%B3n#descripci%C3%B3n-del-sistema)
+- [Visión global del proceso de desarrollo](https://github.com/yoadimpen/evidentia/wiki/Documentaci%C3%B3n#visi%C3%B3n-global-del-proceso-de-desarrollo)
+- [Entorno de desarrollo](https://github.com/yoadimpen/evidentia/wiki/Documentaci%C3%B3n#entorno-de-desarrollo)
+- [Gestión de incidencias](https://github.com/yoadimpen/evidentia/wiki/Documentaci%C3%B3n#gesti%C3%B3n-de-incidencias)
+- [Gestión del código fuente](https://github.com/yoadimpen/evidentia/wiki/Documentaci%C3%B3n#gesti%C3%B3n-del-c%C3%B3digo-fuente)
+- [Gestión de la construcción e integración continua](https://github.com/yoadimpen/evidentia/wiki/Documentaci%C3%B3n#gesti%C3%B3n-de-la-construcci%C3%B3n-e-integraci%C3%B3n-continua)
 - [Gestión de liberaciones, despliegue y entregas](https://github.com/yoadimpen/evidentia/wiki/Documentaci%C3%B3n#gesti%C3%B3n-de-liberaciones-despliegue-y-entregas)
 - [Ejercicio de propuesta de cambio](https://github.com/yoadimpen/evidentia/wiki/Documentaci%C3%B3n#ejercicio-de-propuesta-de-cambio)
 - [Lecciones Aprendidas](https://github.com/yoadimpen/evidentia/wiki/Documentaci%C3%B3n#lecciones-aprendidas)
