@@ -52,6 +52,223 @@ Nuestro equipo de trabajo no ha llevado a cabo la integración con otros equipos
 
 ## Descripción del Sistema (Marcos)
 
+En este apartado explicará el sistema desarrollado desde un punto de vista funcional y arquitectónico. Innosoft-Guadalete cuenta un proyecto desarrollado en PHP. Este proyecto consiste en mejorar la aplicación denominada Evidentia. 
+Evidentia es un sistema de gestión automática de evidencias de trabajos de alumnos y alumnas. Fue originalmente pensado para las Jornadas InnoSoft Days organizadas en el ámbito de la asignatura Evolución y Gestión de la Configuración.
+En primer lugar, cabe decir que Evidentia, se comunica mediante llamadas HTTP y se ha desarrollado mediante un framework llamado Laravel. Laravel es un framework de código abierto para desarrollar aplicaciones y servicios web con PHP 5 y PHP 7. Su filosofía es desarrollar código PHP de forma elegante y simple, evitando el "código espagueti".
+Para la realización de funcionalidades en Evidentia, es necesaria la creación de modelos, esto conlleva también a realizar migraciones y seeders, enrutado, controladores y vistas.
+Por ejemplo veamos la creación de la entidad Note. En primer lugar se deberá de crear el modelo siguiendo el siguiente comando en la consola, dentro de Laravel.
+Php artisan make:model Note
+Esto creará el modelo Note, acto seguido se deberá de completar el modelo.
+class Note extends Model
+{
+    protected $table = "notes";
+
+    protected $fillable = ["user_id", "title", "date", "description"];
+
+    public function user()
+    {
+        return $this->belongsTo('App\User');
+    }
+}
+
+Se debe tener en cuenta si un modelo tiene relación con un User, si es así, se deberá de reflejar en el modelo User.
+
+
+
+class User extends Authenticatable
+{
+//Notas
+    public function notes(){
+        return $this->hasMany('App\Note');
+   }
+
+Una vez hecho esto, se deberá de migrar el modelo a la base de datos mediante el siguiente comando.
+Php artisan make:migration CreateNotesTable --create=notes --path database/migrations/develop
+Esto nos creará una tabla la cual tendrá los atributos que le impongamos.
+class CreateNotesTable extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::create('notes', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('user_id');
+            $table->string('title');
+            $table->date('date');
+            $table->string('description');
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('notes');
+    }
+}
+
+
+
+
+El siguiente paso es crear el seeder, un seeder contiene un metodo por defecto, run. Este método se llama cuando se ejcuta el db:seed, comando Artisan. Dentro del método run, se puede insertar datos en la base de datos como se desee. En nuestro caso el seeder para la instancia de desarrollo se encuentra en database/seeds/DevelopSeed.php, y el ejemplo para Note es el siguiente:
+ DB::table('notes')->insert([
+            'user_id' => 1,
+            'title' => "Esto es un título",
+            'date' => "13/01/2021",
+            'description' => "Esto es una descripción",
+            'created_at' => Carbon::now()->format('Y-m-d H:i:s'),
+            'updated_at' => Carbon::now()->format('Y-m-d H:i:s')
+        ]);
+
+Hay que tener en cuenta que cada vez que se haga una modificación en las migraciones y los seeders hay que ejecutar el siguiente comando:
+Php artisan evidentia:reloadinstances
+Este comando borra por completo las instancias y vuelve a ejecutar todas las migraciones de la carpeta Develop. 
+Una vez realizado esto, debemos de realizar el enrutamiento, para realizar las peticiones PHP. Los enrutamientos se encuentran en routes/web.php. Aquí las rutas de Notes.
+// Listar las notas
+    Route::get('note/list', 'NoteController@list')->name('note.list');
+    // Crear una nota
+    Route::get('note/create', 'NoteController@create')->name('note.create');
+    Route::post('note/new', 'NoteController@new')->name('note.new');
+    // Editar una nota
+    Route::get('note/edit/{id}', 'NoteController@edit')->name('note.edit');
+    Route::post('note/save', 'NoteController@save')->name('note.save');
+    // Eliminar una nota
+    Route::post('note/remove', 'NoteController@remove')->name('note.remove');
+
+Como se puede observar, se pueden crear rutas para el listado, creación, edición y eliminación de cualquier modelo. 
+Se puede ver que existen dos rutas para crear, editar y solamente una para eliminar, esto se debe a que cuando se ingresa en el formulario se hace una petición Get y cuando se crea o se edita se hace una petición Post.
+Cabe destacar que existe el método middleweare en las rutas, este método está en medio de la petición HTTP y cuando llega una petición, según la condición, la deja pasar o no. Aquí vemos un ejemplo de una ruta con middleweare
+// Solo visibles para profesores y presidentes
+    Route::middleware(['checkroles:LECTURE|PRESIDENT'])->group(function () {
+        Route::middleware(['checknotnull:User'])->group(function () {
+            Route::get('/profiles/view/{id}','ProfileController@profiles_view')->name('profiles.view');
+        });
+        Route::get('/profiles/view/{id_user}/evidence/{id_evidence}','ProfileController@evidences_view')->name('profiles.view.evidence');
+    });
+
+En este caso lo que hace es comprobar si se ha iniciado sesión como profesor o presiente, y si es así, le deja pasar.
+Este proceso de enrutado está en la parte del backend, en el frontend hay que implementar los componentes de Laravel que son los elementos del menú. Estos componentes se encuentran en resources/views/components/
+Veamos un ejemplo de un componente en el menú de alumno denominado menustudent, que se encuentra en resources/views/components/menus/menustudent
+<x-li route="note.create" icon='far fa-sticky-note' name="Crear nota"/>
+            <x-li route="note.list" icon='fas fa-sticky-note' name="Mis notas"/>
+
+Ahora nos vamos a centrar en la creación del controlador. Un controlador se puede crear con el siguiente comando:
+Php artisan: make:controller NoteController
+El controlador se creará en app/Http/Controllers
+En el controlador se crearán las funciones necesarias para las vistas, que veremos más adelante. Por ejemplo veamos la función listar de notas:
+// Listar las notas
+
+    public function list()
+    {
+        $notes = Auth::user()->notes;
+        return view('note.list',['notes' => $notes]);
+    }
+
+La función crear una nota 
+// Crear una nota
+
+    public function create()
+    {
+        return view('note.createandedit');
+    }
+
+    public function new(Request $request)
+    {
+        $request->validate([
+            'title' => 'required|min:5|max:255',
+            'date' => 'required|',
+            'description' => ['required',new MinCharacters(10),new MaxCharacters(20000)],
+        ]);
+
+        $user = Auth::user();
+        $note = Note::create([
+            'title' => $request->input('title'),
+            'date' => $request->input('date'),
+            'description' => $request->input('description'),
+            'user_id' => $user->id,
+        ]);
+        $note->save();
+
+        return redirect()->route('note.list',\Instantiation::instance())->with('success', 'Nota creada con éxito.');
+
+    }
+
+
+La función editar una nota 
+// Editar una nota
+
+    public function edit($instance, $id)
+    {
+        $note = Note::find($id);
+        return view('note.createandedit',['note' => $note, 'edit' => true]);
+    }
+
+    public function save(Request $request)
+    {
+        $request->validate([
+            'title' => 'required|min:5|max:255',
+            'date' => 'required|',
+            'description' => ['required',new MinCharacters(10),new MaxCharacters(20000)],
+        ]);
+
+        $user = Auth::user();
+
+        $note = Note::find($request->_id);
+        $note->title = $request->input('title');
+        $note->date = $request->input('date');
+        $note->description = $request->input('description');
+
+        $note->save();
+
+        return redirect()->route('note.list',\Instantiation::instance())->with('success', 'Nota actualizada con éxito.');
+
+    }
+
+
+Y por último la función borrar una nota
+
+    // Borrar una nota
+    public function remove(Request $request)
+    {
+        $id = $request->_id;
+        $note = Note::find($id);
+
+        $note->delete();
+
+        return redirect()->route('note.list',\Instantiation::instance())->with('success', 'Nota eliminada con éxito.');
+
+    }
+
+Una vez visto los controladores veamos las vistas. Las vistas se guardan en resources/views, y se desarrollan en HTML. En nuestro caso, creamos dos archivos llamado list.blade.php y createandedit.blade.php. 
+En list.blade.php se muestran todos los datos del modelo que nos haga falta extraer de la base de datos para mostrar por pantalla.
+En createandedit.blade.php se crea en pantalla las peticiones que hayamos creado en los controladores, ya sea editar, crear o eliminar. 
+
+
+
+Una vez creada esta funcionalidad pasamos a explicar su funcionamiento.
+-	Primero iniciaremos sesión como Alumno, una vez dentro, podemos visualizar en el menú de la izquierda la opción de crear nota. 
+-	Accedemos a él y rellenaremos los campos establecidos para la creación de la nota.
+-	Una vez creada, nos redireccionará a la vista de la lista de Notas, la cual nos dará la opción de editar o borrar la nota.
+
+
+
+Cambios en el proyecto.
+-	Se ha implementado una nueva función en el dashboard del profesor que consiste en mostrar evidencias relacionadas con las estadísticas de los alumnos.
+-	Se ha mejorado la interfaz del dashboard de profesor, en la cual ahora se visualiza un panel que muestra todas las reuniones de cada comité, y otro panel que muestra todos los subcomités que se hayan creado.
+-	Se ha añadido una nueva funcionalidad que consiste en la gestión de planificaciones.
+-	Se ha implementado un nuevo cruud en el que el alumno puede gestionar cualquier incidencia.
+-	Se ha implementado un nuevo cruud en el que el alumno puede gestionar una valoración sobre un comité.
+-	Se ha implementado un nuevo cruud en el que el alumno puede gestionar una lista de contactos.
+
+
 TODO
 ## Visión Global del Proceso de Desarrollo (Tomás)
 
