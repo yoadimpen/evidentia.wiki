@@ -32,7 +32,7 @@ En la siguiente tabla se indican los resultados obtenidos para cada uno de los a
 |[Dimitrova Penkova, Yoana](https://github.com/yoadimpen)           |46|16|429|5|7|El incremento funcional ha sido añadir una agenda de contactos a cada usuario para que pueda gestionar sus comunicaciones de forma cómoda.|
 |[Fernández Fernández, Adrián](https://github.com/AdrinFdez)        |X|11|943|5|6|Realizar una planificación de reunión, accesible por los participantes|
 |[González García, José Carlos](https://github.com/josgongar12)     |59|11|291|7|6|El incremento ha consistido en añadir estadísticas relacionadas con las evidencias de los alumnos en el dashboard del profesor.|
-|[Jiménez Ponce, Tomás Alberto](https://github.com/TomasJP95)       |X|15|310|5|6|El incremento ha sido la adición de dos paneles informativos sobre las reuniones y subcomités para el profesor en su propio dashboard.|
+|[Jiménez Ponce, Tomás Alberto](https://github.com/TomasJP95)       |51h 12min|15|310|5|6|El incremento ha sido la adición de dos paneles informativos sobre las reuniones y subcomités para el profesor en su propio dashboard.|
 |[Rodríguez Osorio, Marcos](https://github.com/marrodoso)           |X|14|403|6|6|El incremento funcional ha consistido en añadir la posibilidad de realizar valoraciones sobre un comité|
 |[Sanabria Alonso de Caso, Ignacio](https://github.com/ignsanalo)   |X|8|481|5|5|Crear y gestionar una lista de incidencias que le puedan surgir al usuario durante la realización de las jornadas.|
 |**TOTAL**|   |   |   |   |   |
@@ -40,7 +40,7 @@ En la siguiente tabla se indican los resultados obtenidos para cada uno de los a
 Para el desempeño de los miembros del equipo se adjuntan las siguientes evidencias:
 
 * Dimitrova Penkova, Yoana: [Informe personal de Toggl](https://hdvirtual.us.es/discovirt/index.php/s/j8WY2wjng2awfLp)
-* Fernández Fernández, Adrián: 
+* Fernández Fernández, Adrián: [Informe personal de Toggl](https://hdvirtual.us.es/discovirt/index.php/s/fmstFkfaPRNPR4B)
 * González García, José Carlos: 
 * Jiménez Ponce, Tomás Alberto: 
 * Rodríguez Osorio, Marcos: 
