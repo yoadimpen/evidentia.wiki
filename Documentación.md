@@ -363,7 +363,16 @@ Para finalizar este apartado nos queda por añadir que todo el equipo de trabajo
 
 ### Introducción
 
-Para nuestro proyecto de Innosoft hemos seguido un proceso de gestión de incidencias que está recogido en el apartado de ‘**issues**’ de nuestro repositorio de Evidentia. Ahí, se puede observar un conjunto de incidencias que pueden estar abiertas o cerradas. Si una incidencia está **abierta** significa que la incidencia está pendiente de resolver y si, por el contrario, está **cerrada**, significa que ya está resuelta. A una incidencia resuelta se le añade el pull request que le corresponda y un comentario de solución que, en el siguiente apartado, explicaremos con más detalle. 
+Para nuestro proyecto de Innosoft hemos seguido un proceso de gestión de incidencias que está recogido en el apartado de ‘**issues**’ de nuestro repositorio de Evidentia (GitHub). Ahí, se puede observar un conjunto de incidencias que pueden estar abiertas o cerradas. Si una incidencia está **abierta** significa que la incidencia está pendiente de resolver y si, por el contrario, está **cerrada**, significa que ya está resuelta. A una incidencia resuelta se le añade el pull request que le corresponda y un comentario de solución que, en el siguiente apartado, explicaremos con más detalle. 
+
+### Pasos a seguir
+
+Los pasos para resolver una incidencia son:
+1. Detectar la incidencia: Para realizar el primer paso, no sólo basta con detectarla, hay que entender qué es lo que está sucediendo.
+2. Informar de la incidencia: Cuando ya hemos entendido la incidencia, procedemos a informar al equipo de trabajo (de forma detallada). Este es el momento en el que se puede aprobar, o no, la incidencia. 
+3. Escribir la incidencia: Una vez que la incidencia ha sido aprobada, el autor deberá escribirla en el apartado ‘issues’. Las incidencias no podemos escribirlas de cualquier manera, sino que usaremos una plantilla que explicaremos con más detalle en el apartado _plantilla_.
+4. Arreglar la incidencia: En este paso procederemos a solucionar la incidencia en nuestro entorno de trabajo.
+5. Aprender de la incidencia: Por último, debemos aprender de la incidencia resuelta para que no vuelva a suceder.
 
 ### Plantilla
 
@@ -394,6 +403,14 @@ Las etiquetas también son importantes porque nos sirven para detectar el tipo d
 4. **Bug**: La etiqueta bug indica que algo no está funcionando bien. El nivel de prioridad es alta.
 5. **Help wanted**: La etiqueta help wanted indica que la atención a esta incidencia es necesaria. El nivel de prioridad puede ser alta o crítica.
 6. **Ui**: La etiqueta ui está relacionada con la interfaz de usuario. El nivel de prioridad puede ser cualquiera de los tres.
+
+### Análisis
+
+Con respecto a las incidencias, en nuestro equipo de trabajo hemos aprendido que:
+* El cambio es inevitable, pero siempre es mejor el remedio que la enfermedad.
+* Para resolver una incidencia hace falta una estrategia.
+* Si una incidencia no se gestiona bien puede haber muchos problemas. Por ello, hemos establecido una plantilla acorde a éstas.
+* Informar de un error/incidencia es imprescindible para un buen mantenimiento del proyecto.
 
 ## Gestión del Código Fuente (Yoana)
 
