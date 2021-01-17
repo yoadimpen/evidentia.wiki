@@ -688,7 +688,15 @@ Con ello, terminará de forma exitosa todo el proceso del cambio.
 
 ## Lecciones Aprendidas
 
-TODO
+Durante el proyecto hemos ido adquiriendo habilidades que antes no estaban muy desarrolladas o directamente no formaban parte de nuestras competencias.
+
+Por ejemplo, hemos trabajado con un framework completamente nuevo para nosotros, Laravel. La percepción que teníamos de PHP no era muy agraciada que digamos y Laravel nos ha sorprendido en cuanto a la reducción de complejidad que le añade. Por supuesto no nos hemos convertido en profesionales de Laravel pero sí que hemos adquirido competencias al respecto que nos resultaban imposibles antes del comienzo de este proyecto.
+
+Por otro lado, varios miembros del grupo no nos conocíamos previamente. Sin embargo, hemos podido integrarnos bien y conociendo las destrezas de cada uno hemos podido organizarnos de la mejor forma posible.
+
+Por último, en cuanto a la parte teórica de la asignatura, se nos han impartido conocimientos en los que no se había profundizado tanto en cursos pasados. Como por ejemplo el tema de las licencias ha sido bastante interesante de cara a lanzar un proyecto al mundo y que la comunidad lo use.
+
+Sin duda, esta asignatura ha sido una oportunidad para ampliar nuestros conocimiento en áreas múltiples.
 
 ## Conclusiones y Trabajo Futuro
 
