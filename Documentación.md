@@ -40,9 +40,9 @@ En la siguiente tabla se indican los resultados obtenidos para cada uno de los a
 Para el desempeño de los miembros del equipo se adjuntan las siguientes evidencias:
 
 * Dimitrova Penkova, Yoana: [Informe personal de Toggl](https://hdvirtual.us.es/discovirt/index.php/s/j8WY2wjng2awfLp)
-* Fernández Fernández, Adrián: [Informe personal de Toggl](https://hdvirtual.us.es/discovirt/index.php/s/fmstFkfaPRNPR4B)
+* Fernández Fernández, Adrián: 
 * González García, José Carlos: 
-* Jiménez Ponce, Tomás Alberto: 
+* Jiménez Ponce, Tomás Alberto: [Informe personal de Toggl](https://hdvirtual.us.es/discovirt/index.php/s/fmstFkfaPRNPR4B)
 * Rodríguez Osorio, Marcos: 
 * Sanabria Alonso de Caso, Ignacio: 
 
