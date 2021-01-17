@@ -473,7 +473,7 @@ Respecto a la configuración de GitHub Actions, en primer lugar nuestro proyecto
     + Definición de pasos necesarios para la construcción y configuración de la conexión
     + Definición de la configuración necesaria para la construcción de la máquina virtual para el testing
 
-Aún así, a la hora de usarlo en nuestro proyecto, GitHub Actions parecía no estar bien configurado ya que a la hora de realizar los pull request devolvía errores en el procesado de la rama. Tras comentar dicha problemática con el desarrollador principal (David Romero) nos explicó el porqué de estos errores.
+Aún así, a la hora de usarlo en nuestro proyecto, GitHub Actions parecía no estar bien configurado ya que a la hora de realizar los pull request devolvía errores en el procesado de la rama. Tras comentar dicha problemática con el desarrollador principal ([David Romero Organvídez](https://github.com/drorganvidez)) nos explicó el porqué de estos errores.
 Para la correcta integración de GitHub Actions en nuestro proyecto, es necesario que se elimine el archivo composer.lock que recibimos por defecto, además de actualizar la configuración del archivo YALM anteriormente mencionado “ci.yml” y la versión php en el archivo “composer.json” para que se pueda soportar la versión 8.0.0. Concretamente, es necesario añadir al archivo YALM el apartado “composer update” en los pasos de construcción de la máquina virtual.
 
 
