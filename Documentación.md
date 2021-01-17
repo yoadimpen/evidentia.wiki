@@ -479,13 +479,24 @@ Para la correcta integración de GitHub Actions en nuestro proyecto, es necesari
 
 ## Gestión de Liberaciones, Despliegue y Entregas
 
-TODO
+TODO dehpue de come
+
 ## Ejercicio de Propuesta de Cambio
 
-TODO
+La propuesta de cambio en la que hemos pensado es completar la extensión del dashboard añadiendo información relativa a las planificaciones de reunión. Un profesor tendrá visibles el número de reuniones ordinarias y extraordinarias.
+
+Esta tarea tiene relación con 3 del total de incrementos realizados:
+
+* Extensión del dashboard de profesor (evidencias)
+* Extensión del dashboard de profesor (reuniones)
+* Implementación de las planificaciones de reunión
+
+Para ello, se han seguido los siguientes pasos:
+
 ## Lecciones Aprendidas
 
 TODO
+
 ## Conclusiones y Trabajo Futuro
 
 TODO
