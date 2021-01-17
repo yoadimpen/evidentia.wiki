@@ -713,4 +713,17 @@ Sin duda, esta asignatura ha sido una oportunidad para ampliar nuestros conocimi
 
 ## Conclusiones y Trabajo Futuro
 
-TODO
+Una vez finalizado el proyecto podemos sacar varias conclusiones sobre el trabajo realizado por el equipo.
+
+Por un lado, la inexperiencia puede que haya sido el factor más destacado en el desarrollo del proyecto, ya que, aunque habíamos realizado otros trabajos en grupo, nunca habíamos desarrollado uno con esta metodología a la hora de organizarnos y gestionar cada aspecto del proyecto con detalle (como por ejemplo controlar el número de commits, incidencias, pruebas). Pero debido a eso nos ha servido para comprender el funcionamiento de un proyecto en el que el código era más diferente al habitual con el que habíamos trabajado en otras asignaturas.
+
+Por otra parte, nos quedamos con la incertidumbre de cómo hubiese sido colaborar con otro grupo ya que decidimos realizar íntegramente nuestro trabajo entre los miembros del equipo. Esto ha ocasionado que hayamos realizado una integración interna, con lo que el trabajo se ha llevado a cabo en un ambiente más cómodo y familiar. 
+
+En cuanto a los conflictos, cabe señalar que no se ha producido ninguno entre los miembros del equipo de trabajo, aún así, teníamos un ‘plan de resolución de conflictos’, pero no hemos tenido que recurrir a él; esto sumado al conocimiento que teníamos de GitHub, ha facilitado, de gran forma, nuestra organización.
+
+Además, en las reuniones ha habido buena comunicación, iniciativa, respeto y ganas de aprender por parte de todo el equipo. Implicación general en las tareas, en las que siempre se ha mostrado interés en estar al día con las últimas modificaciones del proyecto. Nos gustaría recalcar la puntualidad a la hora de asistir a las reuniones establecidas por el equipo de proyecto. Aunque ha habido alguna ausencia por causas justificadas, todos los miembros han asistido a las reuniones realizadas. Por último, añadir el compromiso e interés común en mejorar el proyecto; los integrantes del equipo han dedicado su tiempo y esfuerzo a la hora de identificar las incidencias del proyecto y ayudar a sus compañeros cuando la situación lo requería.
+
+Con respecto al trabajo futuro, las mejoras que propondríamos ha realizar para otros grupos en posteriores cursos serían las siguientes:
+* Cerrar la subida de evidencias de forma instantánea: Sería de ayuda que un profesor pudiese cerrar el periodo en el que los estudiantes suben sus evidencias sin tener en cuenta su fecha límite; siempre que esta acción esté debidamente justificada.
+* Exportar evidencias en PDF: Evidentia permite exportar las evidencias de los alumnos en formato Excel, podría añadirse la funcionalidad de exportar esas evidencias en otros formatos como PDF o incluso Word, para que el usuario elija su opción más oportuna.
+* Implementación de un sistema de notificaciones: Otra funcionalidad interesante, la cual no está implementada en Evidentia, sería un sistema de notificaciones que informe al alumno si la evidencia realizada es correcta o ha sido rechazada.
