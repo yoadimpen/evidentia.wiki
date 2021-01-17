@@ -3,15 +3,16 @@
 Esta página de la Wiki de GitHub incluye toda la documentación necesaria elaborada por el equipo de trabajo durante la realización de nuestro proyecto, en que hemos añadido varias implementaciones a la herramienta Evidentia usada para las jornadas InnoSoft.
 En los siguientes apartados se indica toda la información necesaria sobre nuestro proyecto, a continuación, os dejamos un pequeño índice con todos los contenidos para comodidad del lector:
 
-- Descripción del sistema
-- Visión global del proceso de desarrollo
-- Entorno de desarrollo
-- Gestión de incidencias
-- Gestión del código fuente
-- Gestión de la construcción e integración continua
-- Gestión de liberaciones, despliegue y entregas
-- Ejercicio de propuesta de cambio
-- Conclusiones de trabajo futuro
+- [Descripción del sistema](https://github.com/yoadimpen/evidentia/wiki/Documentaci%C3%B3n/_edit#descripci%C3%B3n-del-sistema)
+- [Visión global del proceso de desarrollo](https://github.com/yoadimpen/evidentia/wiki/Documentaci%C3%B3n#visi%C3%B3n-global-del-proceso-de-desarrollo-tom%C3%A1s)
+- [Entorno de desarrollo](https://github.com/yoadimpen/evidentia/wiki/Documentaci%C3%B3n#entorno-de-desarrollo-jos%C3%A9-carlos)
+- [Gestión de incidencias](https://github.com/yoadimpen/evidentia/wiki/Documentaci%C3%B3n#gesti%C3%B3n-de-incidencias-ignacio)
+- [Gestión del código fuente](https://github.com/yoadimpen/evidentia/wiki/Documentaci%C3%B3n#gesti%C3%B3n-del-c%C3%B3digo-fuente-yoana)
+- [Gestión de la construcción e integración continua](https://github.com/yoadimpen/evidentia/wiki/Documentaci%C3%B3n#gesti%C3%B3n-de-la-construcci%C3%B3n-e-integraci%C3%B3n-continua-adri%C3%A1n)
+- [Gestión de liberaciones, despliegue y entregas](https://github.com/yoadimpen/evidentia/wiki/Documentaci%C3%B3n#gesti%C3%B3n-de-liberaciones-despliegue-y-entregas)
+- [Ejercicio de propuesta de cambio](https://github.com/yoadimpen/evidentia/wiki/Documentaci%C3%B3n#ejercicio-de-propuesta-de-cambio)
+- [Lecciones Aprendidas](https://github.com/yoadimpen/evidentia/wiki/Documentaci%C3%B3n#lecciones-aprendidas)
+- [Conclusiones de trabajo futuro](https://github.com/yoadimpen/evidentia/wiki/Documentaci%C3%B3n#conclusiones-y-trabajo-futuro)
 
 Pero antes de entrar en detalle con los anteriores apartados queremos explicar resumidamente lo hecho en nuestro trabajo y cómo se ha hecho. Para ello indicaremos algunos datos fundamentales que se han tenido en cuenta durante el desarrollo del proyecto y que ayudan a gestionarlo de una forma más adecuada. A continuación, exponemos los datos necesarios y algunos detalles sobre ellos:
 
@@ -277,7 +278,7 @@ Cambios en el proyecto.
 
 
 TODO
-## Visión Global del Proceso de Desarrollo (Tomás)
+## Visión Global del Proceso de Desarrollo
 
 En este apartado se dará una visión general del proceso de desarrollo utilizado para realizar los incrementos junto con las herramientas utilizadas. Es importante aclarar este punto debido a que, de esta manera, podemos establecer una metodología de trabajo común para que todos los miembros podamos llevar las mismas pautas en el desarrollo. Además, facilitaría la incorporación de nuevos integrantes al grupo ya que podrían disponer de un guía de trabajo y, de esta forma, sería más amena su integración.
 
@@ -312,7 +313,7 @@ Cuando las tareas vayan siendo realizadas y subidas a la rama de trabajo, se deb
 
 En el momento en el que todas las tareas estén bien integradas en el entorno de proproducción y todo el sistema esté comprobado y sin errores, se subirá el proyecto a producción donde se considerará ya finalizado el desarrollo de tareas. Cuando el proyecto se encuentre en este estado, se realizará una realease previamente al despliegue y, a continuación, se iniciará el despliegue mediante la herramienta “Evidentia cloud” que seguirá el siguiente procedimiento, se accederá a la url “deploy.evidentia.cloud”, dondese tendrá  que hacer login con las credenciales que se nos ha proporcionado. A continuación, se indicaría el link del repositorio de GitHub que, en nuestro caso, sería “https://github.com/yoadimpen/evidentia.git” y, para finalizar, se seleccionaría el botón “Desplegar el proyecto”. Una vez finalizado, y si todo ha funcionado correctamente, se nos proporcionará un link con el cual podremos acceder a nuestro sistema ya desplegado.
 
-## Entorno de Desarrollo (José Carlos)
+## Entorno de Desarrollo
 
 En este apartado se describirá con detalle cuál ha sido el entorno de desarrollo utilizado para la elaboración del proyecto, indicando las versiones usadas y los pasos seguidos para su instalación, haciendo funcionar el sistema por completo. También se indicará si algún miembro del equipo de trabajo ha usado alguna tecnología diferente respecto a los demás y por qué motivo.
 
@@ -366,7 +367,7 @@ Por último, para cada vez que queramos arrancar la máquina debemos ejecutar el
 
 Para finalizar este apartado nos queda por añadir que todo el equipo de trabajo decidió usar por unanimidad Visual Studio Code para editar el código necesario, en concreto la versión 1.51.1.
 
-## Gestión de Incidencias (Ignacio)
+## Gestión de Incidencias
 
 ### Introducción
 
@@ -419,7 +420,7 @@ Con respecto a las incidencias, en nuestro equipo de trabajo hemos aprendido que
 * Si una incidencia no se **gestiona** bien puede haber muchos problemas. Por ello, hemos establecido una plantilla acorde a éstas.
 * **Informar** de un error/incidencia es imprescindible para un buen mantenimiento del proyecto.
 
-## Gestión del Código Fuente (Yoana)
+## Gestión del Código Fuente
 
 Esta sección tratará de detallar de qué forma se gestiona el código fuente de esta extensión a Evidentia. Es necesario destacar la importancia que tiene la gestión de código fuente dentro de un proyecto (de cualquier índole) ya que el cambio es algo inevitable. Más difícil es la situación en la que además de cambios, el equipo encargado de realizarlos tiene un tamaño considerable. Con algunas complicaciones más, se convierte en una tarea tediosa. Por ello, se deben enunciar una serie de prácticas que deben ser respetadas para llevar adelante el proyecto de forma adecuada. 
 
@@ -479,12 +480,12 @@ Aunque esta parte se desarrollará con más detalle en una sección próxima, he
 
 La razón de ello es que el proyecto de Evidentia incluía un archivo de configuración para utilizar la herramienta de integración continua GitHub Actions pero en dicho archivo había una incompatibilidad de versiones en algunos paquetes que necesitaba Evidentia para funcionar. Decidimos documentar todo este proceso como una incidencia más, en concreto la ID006, pero hemos de indicar que se ha seguido la misma estrategia de ramificación. Como ya se ha comentado, se puede encontrar más información sobre este percance en la próxima sección de 'Gestión de Liberaciones, Despliegue y Entregas'.
 
-## Gestión de la Construcción e Integración Continua (Adrián)
+## Gestión de la Construcción e Integración Continua
 
 Con respecto a la gestión de la construcción, el desarrollo del proyecto se organiza mediante la metodología “Git Flow” en el repositorio único ya determinado (link).
 Para comenzar, todos los cambios que el equipo de desarrollo pretenda realizar al proyecto deberán ser realizados en una rama del repositorio bajo la siguiente denominación “feature -Cambio”. En esta nomenclatura, “feature” nos diferencia que lo que se está aportando es una funcionalidad nueva a integrar, mientras que la parte de “Cambio” es una referencia corta que mantiene cierta relación con la característica a implementar.
 En el momento que las características se implementan y son probadas positivamente por los test realizados localmente y la plataforma GitHub Actions, se introducen los cambios en la rama “develop” realizando un pull request.
-!(Ejemplo de Ramas)[https://user-images.githubusercontent.com/37580921/104848836-d5f11100-58e6-11eb-9589-e2fcbd9d08cd.png]
+![Ejemplo de Ramas](https://user-images.githubusercontent.com/37580921/104848836-d5f11100-58e6-11eb-9589-e2fcbd9d08cd.png)
 
 Respecto a la integración continua, haremos uso de la herramienta GitHub Actions.
 GitHub Actions es una herramienta especialmente dedicada a preservar la integración continua de un repositorio GitHub. Actions ofrece líneas de trabajo que puede ejecutar el código del repositorio y ejecutar automáticamente los test que se integren en este. Es posible configurar Actions para que se ejecute cuando se produzca un evento de GitHub o periódicamente. Principalmente, nos permite conocer si nuestros commits provocan fallos en el proyecto, hacer más rápido y cortos los pull request comprobando si la rama es aceptada, certificando así que el código que pretendemos introducir en la rama es estable.
