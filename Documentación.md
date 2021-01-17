@@ -264,9 +264,9 @@ Cambios en el proyecto.
 -	Se ha implementado una nueva función en el dashboard del profesor que consiste en mostrar evidencias relacionadas con las estadísticas de los alumnos.
 -	Se ha mejorado la interfaz del dashboard de profesor, en la cual ahora se visualiza un panel que muestra todas las reuniones de cada comité, y otro panel que muestra todos los subcomités que se hayan creado.
 -	Se ha añadido una nueva funcionalidad que consiste en la gestión de planificaciones.
--	Se ha implementado un nuevo cruud en el que el alumno puede gestionar cualquier incidencia.
--	Se ha implementado un nuevo cruud en el que el alumno puede gestionar una valoración sobre un comité.
--	Se ha implementado un nuevo cruud en el que el alumno puede gestionar una lista de contactos.
+-	Se ha implementado un nuevo CRUD en el que el alumno puede gestionar cualquier incidencia.
+-	Se ha implementado un nuevo CRUD en el que el alumno puede gestionar una valoración sobre un comité.
+-	Se ha implementado un nuevo CRUD en el que el alumno puede gestionar una lista de contactos.
 
 
 TODO
