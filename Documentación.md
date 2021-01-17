@@ -238,7 +238,26 @@ La razón de ello es que el proyecto de Evidentia incluía un archivo de configu
 
 ## Gestión de la Construcción e Integración Continua (Adrián)
 
-TODO
+Con respecto a la gestión de la construcción, el desarrollo del proyecto se organiza mediante la metodología “Git Flow” en el repositorio único ya determinado (link).
+Para comenzar, todos los cambios que el equipo de desarrollo pretenda realizar al proyecto deberán ser realizados en una rama del repositorio bajo la siguiente denominación “feature -Cambio”. En esta nomenclatura, “feature” nos diferencia que lo que se está aportando es una funcionalidad nueva a integrar, mientras que la parte de “Cambio” es una referencia corta que mantiene cierta relación con la característica a implementar.
+En el momento que las características se implementan y son probadas positivamente por los test realizados localmente y la plataforma GitHub Actions, se introducen los cambios en la rama “develop” realizando un pull request.
+
+Respecto a la integración continua, haremos uso de la herramienta GitHub Actions.
+GitHub Actions es una herramienta especialmente dedicada a preservar la integración continua de un repositorio GitHub. Actions ofrece líneas de trabajo que puede ejecutar el código del repositorio y ejecutar automáticamente los test que se integren en este. Es posible configurar Actions para que se ejecute cuando se produzca un evento de GitHub o periódicamente. Principalmente, nos permite conocer si nuestros commits provocan fallos en el proyecto, hacer más rápido y cortos los pull request comprobando si la rama es aceptada, certificando así que el código que pretendemos introducir en la rama es estable.
+
+Respecto a la configuración de GitHub Actions, en primer lugar nuestro proyecto ya estaba configurado por el desarrollador original, específicamente los siguientes apartados:
++ Creación de un archivo YALM en el directorio “workflows”
++ Configuración del archivo YALM con las especificaciones necesarias para el proyecto como pueden ser:
+  + Versión de SQL
+  + Conexión con la base de datos
+    + Definición de credenciales
+    + Definición de pasos necesarios para la construcción y configuración de la conexión
+    + Definición de la configuración necesaria para la construcción de la máquina virtual para el testing
+
+Aún así, a la hora de usarlo en nuestro proyecto, GitHub Actions parecía no estar bien configurado ya que a la hora de realizar los pull request devolvía errores en el procesado de la rama. Tras comentar dicha problemática con el desarrollador principal (David Romero) nos explicó el porqué de estos errores.
+Para la correcta integración de GitHub Actions en nuestro proyecto, es necesario que se elimine el archivo composer.lock que recibimos por defecto, además de actualizar la configuración del archivo YALM anteriormente mencionado “ci.yml” y la versión php en el archivo “composer.json” para que se pueda soportar la versión 8.0.0. Concretamente, es necesario añadir al archivo YALM el apartado “composer update” en los pasos de construcción de la máquina virtual.
+
+
 ## Gestión de Liberaciones, Despliegue y Entregas
 
 TODO
