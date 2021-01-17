@@ -666,6 +666,26 @@ Esta tarea tiene relación con 3 del total de incrementos realizados:
 
 Para ello, se han seguido los siguientes pasos:
 
+Paso 1: Se ha creado la incidencia ID033, siguiendo el nombrado que se ha ido adoptando durante el desarrollo del proyecto. En dicha incidencia, y usando la plantilla que se ha elaborado, se han indicado los principales aspectos en los que influirá el cambio. A modo de resumen, y sin mucha repeteción, queremos realizar un cambio en el dashboard del profesor. Ya que la gestión de incidencias se hace a través de GitHub, un navegador cualquiera será la única herramienta que se necesitará para este paso.
+
+Paso 2: El siguiente paso que se tiene que realizar es crear una rama dedicada para la implementación de este cambio. Siguiendo la metodología GitFlow, la rama se ha creado a partir de la develop y por distinción se ha nombrado _cambio-M3_. Ahora lo que necesitaremos es un entorno de programación adaptado para trabajar con Laravel. En nuestro caso, a lo largo del desarrollo del proyecto hemos utilizado Visual Studio Code ya que incluye muchas extensiones cómodas dependiendo de tus necesidades personales.
+
+La creación de la rama en sí se puede hacer de nuevo a través del navegador y accediendo al repositorio en cuestión, o por el contrario, también se puede utilizar una consola en la que introducir el comando `git branch <nombre_de_la_rama>` habiéndote situado en la rama develop con el comando `git checkout develop`.
+
+Paso 3: Realizar el cambio en sí, la implementación de esa información nueva. Se tendrán que implementar las consultas a la base de datos correspondientes como métodos de la clase MeetingPlanning. Por otro lado, se tendrá que actualizar la vista home.blade.php en la que se disponen los contenidos del dashboard. Al realizar el cambio por completo tendremos que mover los cambios locales al repositorio remoto. Los comandos que se tienen que aplicar son los siguientes:
+
+`git add --all`
+
+`git commit -m "feat: visualización de planificaciones en dashboard de profesor"`
+
+`git push origin cambio-M3`
+
+Paso 4: Una vez movidos los cambios de local a remoto, tendremos que juntarlos a la rama develop y después a la master para poder hacer el despliegue. Una vez hecho el merge desde la página de GitHub en el navegador, se activará una nueva construcción con GitHub Actions. En dicha construcción no nos tendremos que involucrar puesto que los procesos están automatizados. Como se ha mencionado en la sección de Gestión de la Construcción e Integración Continua, GitHub Actions nos permite saber si nuestro commit ha afectado de alguna forma al proyecto. Si obtenemos el check verde podremos pasar al siguiente paso. En caso contrario, tendremos que revisar qué ha ido mal y adoptar las medidas necesarias.
+
+Paso 5: Una vez integrado el cambio en la rama master, tendremos que dirigirnos al portal de despliegue que utilizamos, [Evidentia Deploy](https://deploy.evidentia.cloud/). Ahí, si no está guardada nuestra url del repositorio desde el cual queremos hacer el despliegue, deberemos indicarla. Al guardarla procederemos a iniciar el despliegue y la plataforma tomará la responsabilidad. Al finalizar deberemos poder visualizar el cambio realizado en la misma dirección, [Evidentia Desplegado](http://ironman.evidentia.cloud/).
+
+Con ello, terminará de forma exitosa todo el proceso del cambio.
+
 ## Lecciones Aprendidas
 
 TODO
