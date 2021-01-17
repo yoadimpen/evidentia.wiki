@@ -460,6 +460,7 @@ La razón de ello es que el proyecto de Evidentia incluía un archivo de configu
 Con respecto a la gestión de la construcción, el desarrollo del proyecto se organiza mediante la metodología “Git Flow” en el repositorio único ya determinado (link).
 Para comenzar, todos los cambios que el equipo de desarrollo pretenda realizar al proyecto deberán ser realizados en una rama del repositorio bajo la siguiente denominación “feature -Cambio”. En esta nomenclatura, “feature” nos diferencia que lo que se está aportando es una funcionalidad nueva a integrar, mientras que la parte de “Cambio” es una referencia corta que mantiene cierta relación con la característica a implementar.
 En el momento que las características se implementan y son probadas positivamente por los test realizados localmente y la plataforma GitHub Actions, se introducen los cambios en la rama “develop” realizando un pull request.
+!(Ejemplo de Ramas)[https://user-images.githubusercontent.com/37580921/104848836-d5f11100-58e6-11eb-9589-e2fcbd9d08cd.png]
 
 Respecto a la integración continua, haremos uso de la herramienta GitHub Actions.
 GitHub Actions es una herramienta especialmente dedicada a preservar la integración continua de un repositorio GitHub. Actions ofrece líneas de trabajo que puede ejecutar el código del repositorio y ejecutar automáticamente los test que se integren en este. Es posible configurar Actions para que se ejecute cuando se produzca un evento de GitHub o periódicamente. Principalmente, nos permite conocer si nuestros commits provocan fallos en el proyecto, hacer más rápido y cortos los pull request comprobando si la rama es aceptada, certificando así que el código que pretendemos introducir en la rama es estable.
@@ -470,11 +471,83 @@ Respecto a la configuración de GitHub Actions, en primer lugar nuestro proyecto
   + Versión de SQL
   + Conexión con la base de datos
     + Definición de credenciales
+```
+services:
+      mysql:
+        image: mysql:5.7
+        env:
+          MYSQL_ROOT_PASSWORD: secret
+          MYSQL_DATABASE: homestead
+          MYSQL_USER: homestead
+          MYSQL_PASSWORD: secret
+        ports:
+          - 33306:3306
+        options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=3
+```
     + Definición de pasos necesarios para la construcción y configuración de la conexión
+```
+
+    steps:
+      - name: Verify MySQL connection from host
+        run: |
+          sudo apt-get install -y mysql-client
+          mysql --host 127.0.0.1 --port 33306 -uroot -psecret -e "GRANT ALL ON *.*  TO 'homestead'@'%' identified by 'secret'; FLUSH PRIVILEGES;"
+
+      - uses: actions/checkout@v1
+        with:
+          fetch-depth: 1
+
+```
     + Definición de la configuración necesaria para la construcción de la máquina virtual para el testing
+```
+      - name: Install composer dependencies
+        run: |
+          composer install --no-scripts
+          composer update
+
+      - name: Prepare Laravel Application
+        run: |
+          cp .env.ci .env
+          php artisan key:generate
+          php artisan migrate
+          php artisan db:seed
+          php artisan db:seed --class=InstancesTableSeeder
+
+      - name: Run Testsuite
+        run: vendor/bin/phpunit tests/
+```
 
 Aún así, a la hora de usarlo en nuestro proyecto, GitHub Actions parecía no estar bien configurado ya que a la hora de realizar los pull request devolvía errores en el procesado de la rama. Tras comentar dicha problemática con el desarrollador principal ([David Romero Organvídez](https://github.com/drorganvidez)) nos explicó el porqué de estos errores.
+
+!(Errores Actions)[https://user-images.githubusercontent.com/37580921/104848911-4730c400-58e7-11eb-90d5-cb05c0e11640.png]
+
 Para la correcta integración de GitHub Actions en nuestro proyecto, es necesario que se elimine el archivo composer.lock que recibimos por defecto, además de actualizar la configuración del archivo YALM anteriormente mencionado “ci.yml” y la versión php en el archivo “composer.json” para que se pueda soportar la versión 8.0.0. Concretamente, es necesario añadir al archivo YALM el apartado “composer update” en los pasos de construcción de la máquina virtual.
+
+#### Composer.json
+```
+    "name": "laravel/laravel",
+    "type": "project",
+    "description": "The Laravel Framework.",
+    "keywords": [
+        "framework",
+        "laravel"
+    ],
+    "license": "MIT",
+    "require": {
+        **"php": "^7.2.5|^8.0.0",**
+        "barryvdh/laravel-dompdf": "^0.8.6",
+        "caouecs/laravel-lang": "~4.0",
+        "fideloper/proxy": "^4.2",
+        "fruitcake/laravel-cors": "^1.0",
+        "guzzlehttp/guzzle": "^7.0",
+        "intervention/image": "^2.5",
+        "laravel/framework": "^7.21",
+        "laravel/tinker": "^2.0",
+        "laravel/ui": "^2.0",
+        "maatwebsite/excel": "^3.1"
+    }
+```
+#### ci.yalm
 
 
 ## Gestión de Liberaciones, Despliegue y Entregas
