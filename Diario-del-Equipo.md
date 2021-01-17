@@ -89,6 +89,23 @@
     * Agenda/Contactos
     * Exportar evidencias en PDF o similar
 
+## Acta Reunión 05-11-2020 10:30h - 14:45h
+
+* Asistentes:
+  * [Dimitrova Penkova, Yoana](https://github.com/yoadimpen)
+  * [Fernández Fernández, Adrián](https://github.com/AdrinFdez)
+  * [González García, José Carlos](https://github.com/josgongar12)
+  * [Jiménez Ponce, Tomás Alberto](https://github.com/TomasJP95)
+  * [Rodríguez Osorio, Marcos](https://github.com/marrodoso)
+  * [Sanabria Alonso de Caso, Ignacio](https://github.com/ignsanalo)
+
+
+* Motivo:
+  * Revisión de requisitos necesarios para la entrega M1 y desarrollo de los documentos necesarios para la misma.
+
+* Acuerdos:
+  * No se realizan acuerdos
+
 ## Acta Reunión 14-11-2020 17:30h - 18:00h
 
 * Asistentes:
