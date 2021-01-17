@@ -34,9 +34,9 @@ En la siguiente tabla se indican los resultados obtenidos para cada uno de los a
 |[Fernández Fernández, Adrián](https://github.com/AdrinFdez)        |51|11|943|5|6|Realizar una planificación de reunión, accesible por los participantes|
 |[González García, José Carlos](https://github.com/josgongar12)     |59|11|291|7|6|El incremento ha consistido en añadir estadísticas relacionadas con las evidencias de los alumnos en el dashboard del profesor.|
 |[Jiménez Ponce, Tomás Alberto](https://github.com/TomasJP95)       |51|15|310|5|6|El incremento ha sido la adición de dos paneles informativos sobre las reuniones y subcomités para el profesor en su propio dashboard.|
-|[Rodríguez Osorio, Marcos](https://github.com/marrodoso)           |52|14|403|6|6|El incremento funcional ha consistido en añadir la posibilidad de realizar valoraciones sobre un comité|
+|[Rodríguez Osorio, Marcos](https://github.com/marrodoso)           |55|14|403|6|6|El incremento funcional ha consistido en añadir la posibilidad de realizar valoraciones sobre un comité|
 |[Sanabria Alonso de Caso, Ignacio](https://github.com/ignsanalo)   |51|8|481|5|5|Crear y gestionar una lista de incidencias que le puedan surgir al usuario durante la realización de las jornadas.|
-|**TOTAL**|   |   |2857|33|36|
+|**TOTAL**| 319 | 75 |2857|33|36|
 
 Para el desempeño de los miembros del equipo se adjuntan las siguientes evidencias:
 
@@ -44,7 +44,7 @@ Para el desempeño de los miembros del equipo se adjuntan las siguientes evidenc
 * Fernández Fernández, Adrián: [Informe personal de Toggl](https://uses0-my.sharepoint.com/:b:/g/personal/adrferfer1_alum_us_es/EZ2MjUQiY2hPpOh25I5PBIMBWrolR898GR0DOIzACqFDWw?e=K2Cshq)
 * González García, José Carlos: [Informe personal de Toggl](https://hdvirtual.us.es/discovirt/index.php/s/6TFDpagrpaxjAMa)
 * Jiménez Ponce, Tomás Alberto: [Informe personal de Toggl](https://hdvirtual.us.es/discovirt/index.php/s/9oxbdnwbSyFpLJj)
-* Rodríguez Osorio, Marcos: [Informe personal de Toggl](https://hdvirtual.us.es/discovirt/index.php/s/38sfA6wwTQ6SoFX#pdfviewer)
+* Rodríguez Osorio, Marcos: [Informe personal de Toggl](https://hdvirtual.us.es/discovirt/index.php/s/rSAmA78LmHSmcDN)
 * Sanabria Alonso de Caso, Ignacio: [Informe personal de Toggl](https://hdvirtual.us.es/discovirt/index.php/s/kyoi8BdRTBsG7ax)
 
 A continuación se añaden evidencias de los commits e issues realizados:
