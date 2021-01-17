@@ -50,7 +50,7 @@ Para el desempeño de los miembros del equipo se adjuntan las siguientes evidenc
 
 Nuestro equipo de trabajo no ha llevado a cabo la integración con otros equipos durante la realización del proyecto.
 
-## Descripción del Sistema (Marcos)
+## Descripción del Sistema
 
 En este apartado explicará el sistema desarrollado desde un punto de vista funcional y arquitectónico. Innosoft-Guadalete cuenta un proyecto desarrollado en PHP. Este proyecto consiste en mejorar la aplicación denominada Evidentia. 
 Evidentia es un sistema de gestión automática de evidencias de trabajos de alumnos y alumnas. Fue originalmente pensado para las Jornadas InnoSoft Days organizadas en el ámbito de la asignatura Evolución y Gestión de la Configuración.
