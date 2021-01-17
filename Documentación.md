@@ -44,7 +44,7 @@ Para el desempeño de los miembros del equipo se adjuntan las siguientes evidenc
 * González García, José Carlos: 
 * Jiménez Ponce, Tomás Alberto: [Informe personal de Toggl](https://hdvirtual.us.es/discovirt/index.php/s/9oxbdnwbSyFpLJj)
 * Rodríguez Osorio, Marcos: 
-* Sanabria Alonso de Caso, Ignacio: 
+* Sanabria Alonso de Caso, Ignacio: [Informe personal de Toggl](https://hdvirtual.us.es/discovirt/index.php/apps/files/?dir=/&fileid=39107449#pdfviewer)
 
 ### Integración con otros equipos
 
